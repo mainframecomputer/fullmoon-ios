@@ -230,13 +230,17 @@ extension ChatView {
                   message.modelContext != nil, let thread = message.thread, !thread.isDeleted else {
                 throw CancellationError()
             }
+            let previousPhase = pendingActivity?.phase
             pendingActivity?.observe(event)
-            activityIsDirty = true
+            // Text flushes already update the message; avoid invalidating the activity panel again.
+            switch event {
+            case .textDelta: activityIsDirty = activityIsDirty || pendingActivity?.phase != previousPhase
+            default: activityIsDirty = true
+            }
             generationPhase = pendingActivity?.phase == .responding ? .streaming : .thinking
             if case .textDelta(let chunk) = event { try appendResponse(chunk) }
             scheduleFlush()
         }
-
         private func appendResponse(_ chunk: String) throws {
             guard let message = streamingMessage, !message.isDeleted,
                   message.modelContext != nil, let thread = message.thread, !thread.isDeleted else {
@@ -271,10 +275,9 @@ extension ChatView {
             }
             guard let message = streamingMessage, !message.isDeleted,
                   message.modelContext != nil, let thread = message.thread, !thread.isDeleted else { return }
-            message.content += pendingResponse
+            if !pendingResponse.isEmpty { message.content += pendingResponse }
             if activityIsDirty { message.activityData = pendingActivity?.encoded() }
         }
-
         private static func seconds(_ duration: Duration) -> Double {
             Double(duration.components.seconds) + Double(duration.components.attoseconds) / 1e18
         }
