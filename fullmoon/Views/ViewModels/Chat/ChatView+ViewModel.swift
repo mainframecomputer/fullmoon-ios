@@ -155,39 +155,30 @@ extension ChatView {
             select(thread)
             currentTrackedThreadID = thread.id
             drafts.removeValue(forKey: thread.id)
-            lastFailedPrompt = text
             prompt = ""
             submissionError = nil
 
-            startGeneration(
-                text: text,
-                thread: thread,
-                history: history,
-                response: response,
-                context: context,
+            let request = GenerationRequest(
+                prompt: text, history: history,
                 reasoning: NoctisReasoningRequest(selection: reasoningEffort, prompt: text)
+            )
+            startGeneration(
+                request: request,
+                thread: thread,
+                response: response,
+                context: context
             )
         }
 
         func startGeneration(
-            text: String,
+            request: GenerationRequest,
             thread: Thread,
-            history: [AIChatMessage],
             response: Message,
-            context: ModelContext,
-            reasoning: NoctisReasoningRequest
+            context: ModelContext
         ) {
-            isSending = true
-            generationPhase = .thinking
-            streamingMessage = response
-            generatingMessageID = response.id
-            pendingResponse = ""
-            hasDisplayedResponse = false
             let started = Date()
             let responseID = response.id
-            lastFailedPrompt = text
-            lastFailedReasoning = reasoning
-            beginActivity(for: response, at: started, reasoning: reasoning)
+            beginResponse(for: response, at: started, request: request)
 
             let threadID = thread.id
             generationTask = Task {
@@ -199,14 +190,14 @@ extension ChatView {
                     try context.save()
                     guard let service = noctisService else { return }
                     if try needsNewSession || identitySession.changed(thread: threadID, in: context) {
-                        try await identitySession.reset(service, history: history, in: context)
+                        try await identitySession.reset(service, history: request.history, in: context)
                         needsNewSession = false
                     }
                     try Task.checkCancellation()
                     identitySession.confirm(thread: threadID)
                     responseStarted = clock.now
                     try await service.withResponseEvents(
-                        prompt: text, reasoningEffort: reasoning.resolved
+                        prompt: request.prompt, reasoningEffort: request.reasoning.resolved
                     ) { [weak self] stream in
                         for try await event in stream {
                             try Task.checkCancellation()
@@ -234,13 +225,21 @@ extension ChatView {
             }
         }
 
-        private func beginActivity(for response: Message, at started: Date, reasoning: NoctisReasoningRequest) {
+        private func beginResponse(for response: Message, at started: Date, request: GenerationRequest) {
+            isSending = true
+            generationPhase = .thinking
+            streamingMessage = response
+            generatingMessageID = response.id
+            pendingResponse = ""
+            hasDisplayedResponse = false
+            lastFailedPrompt = request.prompt
+            lastFailedReasoning = request.reasoning
             firstTextDelay = nil
             charactersPerSecond = nil
             responseStarted = nil
             firstText = nil
             characterCount = 0
-            pendingActivity = NoctisResponseActivity(startedAt: started, reasoningRequest: reasoning)
+            pendingActivity = NoctisResponseActivity(startedAt: started, reasoningRequest: request.reasoning)
             activityIsDirty = false
             response.activityData = pendingActivity?.encoded()
         }
@@ -323,17 +322,6 @@ extension ChatView.ViewModel {
         modelFallbackReason = Self.fallbackReason(for: selection.foundationModelsAvailability)
     }
 
-    private static func fallbackReason(for availability: IOSFoundationModelsAvailability) -> LocalizedStringResource? {
-        switch availability {
-        case .available: nil
-        case .requiresIOS26: "model.fallback.requires_ios26"
-        case .frameworkUnavailable: "model.fallback.framework_unavailable"
-        case .appleIntelligenceNotEnabled: "model.fallback.apple_intelligence_disabled"
-        case .deviceNotEligible: "model.fallback.device_ineligible"
-        case .modelNotReady: "model.fallback.model_not_ready"
-        case .unknown: "model.fallback.unknown"
-        }
-    }
     #endif
 
     // MARK: - Draft Management

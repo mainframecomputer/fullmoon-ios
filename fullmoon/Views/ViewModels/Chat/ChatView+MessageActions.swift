@@ -10,6 +10,12 @@ import SwiftData
 import SwiftUI
 
 extension ChatView.ViewModel {
+    struct GenerationRequest: Sendable {
+        let prompt: String
+        let history: [AIChatMessage]
+        let reasoning: NoctisReasoningRequest
+    }
+
     // MARK: - In-Place Regeneration & Retrying
 
     /// Regenerate an assistant message in place within the current conversation
@@ -65,12 +71,10 @@ extension ChatView.ViewModel {
         needsNewSession = true
         submissionError = nil
         startGeneration(
-            text: userMessage.content,
+            request: GenerationRequest(prompt: userMessage.content, history: history, reasoning: reasoning),
             thread: thread,
-            history: history,
             response: targetResponse,
-            context: context,
-            reasoning: reasoning
+            context: context
         )
     }
 
