@@ -225,25 +225,6 @@ extension ChatView {
             }
         }
 
-        private func beginResponse(for response: Message, at started: Date, request: GenerationRequest) {
-            isSending = true
-            generationPhase = .thinking
-            streamingMessage = response
-            generatingMessageID = response.id
-            pendingResponse = ""
-            hasDisplayedResponse = false
-            lastFailedPrompt = request.prompt
-            lastFailedReasoning = request.reasoning
-            firstTextDelay = nil
-            charactersPerSecond = nil
-            responseStarted = nil
-            firstText = nil
-            characterCount = 0
-            pendingActivity = NoctisResponseActivity(startedAt: started, reasoningRequest: request.reasoning)
-            activityIsDirty = false
-            response.activityData = pendingActivity?.encoded()
-        }
-
         private func appendResponseEvent(_ event: AIResponseEvent, messageID: UUID) throws {
             guard let message = streamingMessage, message.id == messageID, !message.isDeleted,
                   message.modelContext != nil, let thread = message.thread, !thread.isDeleted else {
@@ -302,6 +283,25 @@ extension ChatView {
 }
 
 extension ChatView.ViewModel {
+    private func beginResponse(for response: Message, at started: Date, request: GenerationRequest) {
+        isSending = true
+        generationPhase = .thinking
+        streamingMessage = response
+        generatingMessageID = response.id
+        pendingResponse = ""
+        hasDisplayedResponse = false
+        lastFailedPrompt = request.prompt
+        lastFailedReasoning = request.reasoning
+        firstTextDelay = nil
+        charactersPerSecond = nil
+        responseStarted = nil
+        firstText = nil
+        characterCount = 0
+        pendingActivity = NoctisResponseActivity(startedAt: started, reasoningRequest: request.reasoning)
+        activityIsDirty = false
+        response.activityData = pendingActivity?.encoded()
+    }
+
     func stop() {
         guard isSending, !isStopping else { return }
         isStopping = true
