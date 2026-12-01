@@ -90,6 +90,12 @@ struct NoctisChatWorkspace: View {
             transcript: { transcript },
             status: {
                 NoctisChatStatus(viewModel: viewModel) { composerFocusRequest = UUID() }
+            },
+            composerAccessory: {
+                NoctisReasoningMenu(
+                    selection: $viewModel.reasoningEffort,
+                    isEnabled: !viewModel.isSending && !viewModel.isStopping
+                )
             }
         )
     }
@@ -100,7 +106,7 @@ struct NoctisChatWorkspace: View {
             ConversationView(
                 thread: currentThread,
                 onRegenerate: { regenerate($0, in: currentThread) },
-                onRetry: { regenerate($0, in: currentThread) },
+                onRetry: { regenerate($0, in: currentThread, preservingReasoning: true) },
                 onEdit: { message in
                     viewModel.editUserMessage(message, in: currentThread, context: modelContext)
                     composerFocusRequest = UUID()
@@ -152,9 +158,9 @@ struct NoctisChatWorkspace: View {
         viewModel.send(to: currentThread, in: modelContext) { currentThread = $0 }
     }
 
-    private func regenerate(_ message: Message, in thread: Thread) {
+    private func regenerate(_ message: Message, in thread: Thread, preservingReasoning: Bool = false) {
         guard pendingDestination == nil else { return }
-        viewModel.regenerate(message, in: thread, context: modelContext)
+        viewModel.regenerate(message, in: thread, context: modelContext, preservingReasoning: preservingReasoning)
     }
 }
 

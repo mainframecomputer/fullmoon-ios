@@ -500,7 +500,7 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Sebastien972-collab/NoctisAi.git";
 			requirement = {
-				branch = "test/gpt-oss-macos";
+				branch = "feat/adaptive-inference";
 				kind = branch;
 			};
 		};

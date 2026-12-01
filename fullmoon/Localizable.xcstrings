@@ -1,6 +1,222 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "chat.reasoning.title" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reasoning"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raisonnement"
+          }
+        }
+      }
+    },
+    "chat.reasoning.mode.auto" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto"
+          }
+        }
+      }
+    },
+    "chat.reasoning.mode.fast" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fast"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rapide"
+          }
+        }
+      }
+    },
+    "chat.reasoning.mode.balanced" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balanced"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Équilibré"
+          }
+        }
+      }
+    },
+    "chat.reasoning.mode.deep" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deep"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Approfondi"
+          }
+        }
+      }
+    },
+    "chat.reasoning.description.auto" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adapts the effort to the request."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adapte l’effort à la demande."
+          }
+        }
+      }
+    },
+    "chat.reasoning.description.fast.ios" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turns thinking off to prioritize speed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactive la réflexion pour privilégier la rapidité."
+          }
+        }
+      }
+    },
+    "chat.reasoning.description.balanced.ios" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turns model thinking on."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active la réflexion du modèle."
+          }
+        }
+      }
+    },
+    "chat.reasoning.description.deep.ios" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turns thinking on with a larger budget."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active la réflexion avec un budget plus élevé."
+          }
+        }
+      }
+    },
+    "chat.reasoning.description.fast.mac" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Low effort for straightforward requests."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effort faible pour les demandes simples."
+          }
+        }
+      }
+    },
+    "chat.reasoning.description.balanced.mac" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medium effort for a more considered answer."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effort moyen pour approfondir une réponse."
+          }
+        }
+      }
+    },
+    "chat.reasoning.description.deep.mac" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "High effort for complex requests."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effort élevé pour les demandes complexes."
+          }
+        }
+      }
+    },
     "model.fallback.apple_intelligence_disabled" : {
       "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
       "localizations" : {

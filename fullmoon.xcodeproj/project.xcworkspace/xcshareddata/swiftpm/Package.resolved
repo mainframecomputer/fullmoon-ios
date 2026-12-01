@@ -59,8 +59,8 @@
       "kind": "remoteSourceControl",
       "location": "https://github.com/Sebastien972-collab/NoctisAi.git",
       "state": {
-        "branch": "test/gpt-oss-macos",
-        "revision": "f595e4ae41b9cbdc38f9b8f37c1446fcba5eafa7"
+        "branch": "feat/adaptive-inference",
+        "revision": "ac2e03b85a7fe7e39c8ad19eec13a448d3480244"
       }
     },
     {

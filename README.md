@@ -4,6 +4,34 @@
 
 Interface SwiftUI avec conversations locales SwiftData et moteur Noctis exécuté sur Mac ou iOS.
 
+## Choisir le raisonnement
+
+Le compositeur propose **Auto**, **Rapide**, **Équilibré** et **Approfondi** sur iPhone,
+iPad et Mac. Le choix est conservé entre les lancements et figé au moment de l'envoi.
+Une nouvelle tentative reprend le réglage de la réponse concernée. Changer de mode
+réutilise le modèle chargé ; aucun changement de poids ou nouveau téléchargement
+n'est nécessaire.
+
+| Mode | Mac : GPT-OSS | iPhone/iPad : Bonsai |
+| --- | --- | --- |
+| Auto | Sélection locale selon la demande | Sélection locale selon la demande |
+| Rapide | Raisonnement faible, 4 096 tokens de sortie au maximum | Réflexion désactivée, 2 048 tokens au maximum |
+| Équilibré | Raisonnement moyen, 6 144 tokens au maximum | Réflexion activée, 8 192 tokens au maximum |
+| Approfondi | Raisonnement élevé, 8 192 tokens au maximum | Réflexion activée, budget étendu à 12 288 tokens |
+
+Les budgets incluent la réflexion et le texte final. Bonsai ne possède pas trois
+niveaux natifs : les deux modes avec réflexion diffèrent par leur budget. Auto utilise
+une heuristique Swift favorisant le mode Rapide, sans appeler un second modèle.
+Un choix manuel permet de corriger cette sélection. Les réglages restent identiques
+pendant les appels d'outils d'une même réponse.
+
+Rapide conserve les réglages précédents : le sélecteur n'accélère pas à lui seul cette
+base. Les modes supérieurs peuvent demander davantage de temps et de mémoire.
+Les gains et la qualité doivent être mesurés sur les appareils cibles ; les plafonds
+ne garantissent pas qu'une réponse aboutira avant leur épuisement.
+Le [protocole de validation Noctis](https://github.com/Sebastien972-collab/NoctisAi/blob/feat/adaptive-inference/docs/adaptive-inference.md)
+distingue chargement, premier texte, génération et recherche Web.
+
 ## Réflexion et activité de Noctis
 
 L’interface affiche une sphère animée et un panneau d’activité
@@ -12,8 +40,9 @@ d’un outil, rédaction, fin ou interruption. Les recherches affichent leur req
 de résultats et des liens vers les sources ; chaque appel conserve son état.
 
 La réflexion émise par le modèle reste séparée du texte de réponse, de la copie et du partage.
-Sur iPhone, le profil Bonsai conserve `enable_thinking=false` : il produit donc l’activité des outils,
-mais pas de transcription de réflexion. Le panneau ne fabrique pas cette transcription.
+Sur iPhone, le mode Rapide de Bonsai utilise `enable_thinking=false` : il produit donc
+l'activité des outils, mais pas de transcription de réflexion. Équilibré et Approfondi
+activent la réflexion. Le panneau n'affiche que les événements effectivement reçus.
 La [fiche du modèle](https://huggingface.co/prism-ml/Ternary-Bonsai-2-4B-mlx-2bit) recommande
 au moins 8 192 tokens de sortie pour son mode thinking, contre les 2 048 du profil existant.
 Sur Mac, le profil GPT-OSS transmet le texte de réponse et l’activité des outils,
@@ -25,7 +54,7 @@ en pause hors écran. Réglages → Apparence permet de désactiver son animatio
 des effets de texte.
 
 La dépendance Noctis est verrouillée dans `Package.resolved` sur une révision de
-`test/gpt-oss-macos` réunissant le profil GPT sur Mac et les événements d’activité.
+`feat/adaptive-inference` réunissant les profils adaptatifs et les événements d'activité.
 Avec les deux dépôts côte à côte, les vérifications de logique et de persistance se lancent ainsi sur Mac :
 
 ```sh
@@ -57,11 +86,12 @@ Pour essayer cette version depuis le dépôt Fullmoon :
 
 ```sh
 git fetch origin
-git switch test/gpt-oss-macos
+git switch feat/adaptive-inference
 ```
 
 Ouvrir `fullmoon.xcodeproj`. Cette branche de test part de `main` et utilise GPT uniquement
-sur Mac. L’interface et le modèle iPhone restent ceux de la base. Les instructions de
+sur Mac. Les modèles existants sont conservés et les deux plateformes disposent du
+sélecteur de raisonnement. Les instructions de
 préparation du moteur et de SearXNG ci-dessous s’appliquent toujours.
 
 Vérifier sur appareil : envoi d'un seul échange, streaming et arrêt, changement de
@@ -71,14 +101,14 @@ les apparences claire/sombre, Dynamic Type, le clavier et les dispositions compa
 
 ## Développement
 
-La branche `test/gpt-oss-macos` sélectionne le modèle selon la plateforme :
+La branche `feat/adaptive-inference` sélectionne le modèle selon la plateforme :
 
 | Plateforme | Modèle local | Moteur |
 | --- | --- | --- |
 | macOS | [`mlx-community/gpt-oss-20b-MXFP4-Q8`](https://huggingface.co/mlx-community/gpt-oss-20b-MXFP4-Q8) | MLX |
-| iPhone et iPad | [`prism-ml/Ternary-Bonsai-2-4B-mlx-2bit`](https://huggingface.co/prism-ml/Ternary-Bonsai-2-4B-mlx-2bit), avec ses réglages existants | MLX |
+| iPhone et iPad | [`prism-ml/Ternary-Bonsai-2-4B-mlx-2bit`](https://huggingface.co/prism-ml/Ternary-Bonsai-2-4B-mlx-2bit), avec réflexion sélectionnable | MLX |
 
-Le projet Xcode référence la branche NoctisAi `test/gpt-oss-macos` ; le commit
+Le projet Xcode référence la branche NoctisAi `feat/adaptive-inference` ; le commit
 utilisé est verrouillé dans `Package.resolved`. Cette base conserve les corrections iOS
 et Web déjà intégrées dans `main`.
 Les scripts de préparation
@@ -100,7 +130,7 @@ Depuis chaque dépôt, récupérer la branche de test :
 
 ```sh
 git fetch origin
-git switch test/gpt-oss-macos
+git switch feat/adaptive-inference
 git pull --ff-only
 ```
 
@@ -109,7 +139,7 @@ sert aux scripts SearXNG décrits ci-dessous. Préparer ces runtimes s’ils ne 
 puis compiler l’application depuis Xcode sur l’appareil souhaité.
 
 Sur iOS, Fullmoon crée `IOSModelService(preference: .mlx)` avec le service Web embarqué.
-Il conserve exactement le modèle Bonsai et ses réglages. Sur macOS, Fullmoon crée
+Il conserve le modèle Bonsai et applique le profil choisi pour chaque demande. Sur macOS, Fullmoon crée
 `MLXModelService` avec SearXNG embarqué et le modèle GPT fixé par la branche Noctis.
 L’essai ne sélectionne pas automatiquement
 Foundation Models : une erreur de chargement ou de génération reste visible.
