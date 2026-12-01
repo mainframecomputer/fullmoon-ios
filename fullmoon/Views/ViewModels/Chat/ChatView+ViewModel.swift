@@ -15,12 +15,16 @@ extension ChatView {
     @Observable
     @MainActor final class ViewModel {
         var prompt = ""
+        var reasoningEffort: ReasoningEffort {
+            didSet { NoctisReasoningPreference.save(reasoningEffort, to: defaults) }
+        }
         private(set) var isConnected = false
         private(set) var isLoading = false
         private(set) var isSending = false
         private(set) var isStopping = false
         var submissionError: String?
         private(set) var lastFailedPrompt: String?
+        private(set) var lastFailedReasoning: NoctisReasoningRequest?
         private(set) var generatingMessageID: UUID?
         private(set) var generationPhase = AIPhase.idle
         private(set) var loadPhase = AIModelLoadPhase.loading
@@ -32,6 +36,7 @@ extension ChatView {
 
         private static let logger = Logger(subsystem: "com.sebastiendaguin.NoctisAi", category: "Inference")
         @ObservationIgnored private var noctisService: (any AIModelService)?
+        @ObservationIgnored private let defaults: UserDefaults
         @ObservationIgnored private let makeService: @MainActor () throws -> any AIModelService
         @ObservationIgnored private var generationTask: Task<Void, Never>?
         @ObservationIgnored private var streamingMessage: Message?
@@ -48,7 +53,7 @@ extension ChatView {
         private let identitySession = NoctisIdentitySession()
         var needsNewSession = false
 
-        init(makeService: @escaping @MainActor () throws -> any AIModelService = {
+        init(defaults: UserDefaults = .standard, makeService: @escaping @MainActor () throws -> any AIModelService = {
             #if os(macOS)
             guard let search = try EmbeddedSearXNGService.bundled() else {
                 throw EmbeddedSearXNGError.runtimeUnavailable
@@ -60,6 +65,8 @@ extension ChatView {
             return MLXModelService()
             #endif
         }) {
+            self.defaults = defaults
+            reasoningEffort = NoctisReasoningPreference.load(from: defaults)
             self.makeService = makeService
         }
 
@@ -157,7 +164,8 @@ extension ChatView {
                 thread: thread,
                 history: history,
                 response: response,
-                context: context
+                context: context,
+                reasoning: NoctisReasoningRequest(selection: reasoningEffort, prompt: text)
             )
         }
 
@@ -166,7 +174,8 @@ extension ChatView {
             thread: Thread,
             history: [AIChatMessage],
             response: Message,
-            context: ModelContext
+            context: ModelContext,
+            reasoning: NoctisReasoningRequest
         ) {
             isSending = true
             generationPhase = .thinking
@@ -176,7 +185,9 @@ extension ChatView {
             hasDisplayedResponse = false
             let started = Date()
             let responseID = response.id
-            beginActivity(for: response, at: started)
+            lastFailedPrompt = text
+            lastFailedReasoning = reasoning
+            beginActivity(for: response, at: started, reasoning: reasoning)
 
             let threadID = thread.id
             generationTask = Task {
@@ -185,6 +196,7 @@ extension ChatView {
 
                 do {
                     try Task.checkCancellation()
+                    try context.save()
                     guard let service = noctisService else { return }
                     if try needsNewSession || identitySession.changed(thread: threadID, in: context) {
                         try await identitySession.reset(service, history: history, in: context)
@@ -193,7 +205,9 @@ extension ChatView {
                     try Task.checkCancellation()
                     identitySession.confirm(thread: threadID)
                     responseStarted = clock.now
-                    try await service.withResponseEvents(prompt: text) { [weak self] stream in
+                    try await service.withResponseEvents(
+                        prompt: text, reasoningEffort: reasoning.resolved
+                    ) { [weak self] stream in
                         for try await event in stream {
                             try Task.checkCancellation()
                             try await self?.appendResponseEvent(event, messageID: responseID)
@@ -202,6 +216,7 @@ extension ChatView {
                     try Task.checkCancellation()
                     // Clear failed prompt backup upon successful completion
                     self.lastFailedPrompt = nil
+                    self.lastFailedReasoning = nil
                 } catch is CancellationError {
                     needsNewSession = true
                     generationPhase = .done
@@ -219,13 +234,13 @@ extension ChatView {
             }
         }
 
-        private func beginActivity(for response: Message, at started: Date) {
+        private func beginActivity(for response: Message, at started: Date, reasoning: NoctisReasoningRequest) {
             firstTextDelay = nil
             charactersPerSecond = nil
             responseStarted = nil
             firstText = nil
             characterCount = 0
-            pendingActivity = NoctisResponseActivity(startedAt: started)
+            pendingActivity = NoctisResponseActivity(startedAt: started, reasoningRequest: reasoning)
             activityIsDirty = false
             response.activityData = pendingActivity?.encoded()
         }
@@ -343,7 +358,9 @@ extension ChatView.ViewModel {
     func restoreLastFailedPrompt() {
         guard let failed = lastFailedPrompt, !failed.isEmpty else { return }
         prompt = failed
+        if let lastFailedReasoning { reasoningEffort = lastFailedReasoning.requested }
         lastFailedPrompt = nil
+        lastFailedReasoning = nil
         submissionError = nil
     }
 

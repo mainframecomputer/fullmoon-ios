@@ -13,7 +13,7 @@ extension ChatView.ViewModel {
     // MARK: - In-Place Regeneration & Retrying
 
     /// Regenerate an assistant message in place within the current conversation
-    func regenerate(_ message: Message, in thread: Thread, context: ModelContext) {
+    func regenerate(_ message: Message, in thread: Thread, context: ModelContext, preservingReasoning: Bool = false) {
         guard !isSending, isConnected else { return }
         let sorted = thread.sortedMessages
         guard let index = sorted.firstIndex(where: { $0.id == message.id }) else { return }
@@ -49,6 +49,10 @@ extension ChatView.ViewModel {
             context.insert(targetResponse)
             thread.messages.append(targetResponse)
         }
+        let previousReasoning = preservingReasoning
+            ? NoctisResponseActivity.decode(targetResponse.activityData)?.reasoningRequest : nil
+        let reasoning = previousReasoning
+            ?? NoctisReasoningRequest(selection: reasoningEffort, prompt: userMessage.content)
         prepareForRegeneration(targetResponse)
 
         do {
@@ -65,7 +69,8 @@ extension ChatView.ViewModel {
             thread: thread,
             history: history,
             response: targetResponse,
-            context: context
+            context: context,
+            reasoning: reasoning
         )
     }
 

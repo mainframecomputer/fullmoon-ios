@@ -1,0 +1,35 @@
+name: Resolve adaptive Noctis pin
+
+on:
+  push:
+    branches: [feat/adaptive-inference]
+    paths:
+      - .github/workflows/resolve-adaptive-pin.yml
+      - fullmoon.xcodeproj/project.pbxproj
+
+permissions:
+  contents: read
+
+jobs:
+  resolve:
+    runs-on: xcode-27
+    timeout-minutes: 15
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Generate the paired lockfile with Xcode
+        run: >-
+          xcodebuild -resolvePackageDependencies -project fullmoon.xcodeproj -scheme fullmoon
+          -clonedSourcePackagesDirPath build/SourcePackages
+          -skipMacroValidation -skipPackagePluginValidation
+      - name: Record the generated resolution
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("fullmoon.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved")
+          print("PACKAGE_RESOLVED_JSON=" + json.dumps(json.loads(path.read_text()), separators=(",", ":")))
+          PY

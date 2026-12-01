@@ -23,7 +23,9 @@ else
 fi
 
 cp "$noctis_source/Sources/Noctis/Core/AI/AIResponseEvent.swift" "$test_directory/"
+cp "$noctis_source/Sources/Noctis/Core/AI/ReasoningEffort.swift" "$test_directory/"
 cp "$project_root/fullmoon/Domain/NoctisResponseActivity.swift" "$test_directory/"
+cp "$project_root/fullmoon/Domain/NoctisReasoningRequest.swift" "$test_directory/"
 cp "$project_root/fullmoon/Domain/NoctisToolActivitySummary.swift" "$test_directory/"
 cp "$project_root/tests/NoctisResponseActivityTests.swift" "$test_directory/"
 cd "$test_directory"
@@ -31,10 +33,11 @@ cd "$test_directory"
 "$compiler" -emit-module -emit-library -swift-version 6 -strict-concurrency=complete \
     "${platform_options[@]}" -module-name Noctis -module-cache-path "$test_directory/cache" \
     -emit-module-path "$test_directory/Noctis.swiftmodule" \
-    AIResponseEvent.swift -o "$test_directory/$library_name"
+    AIResponseEvent.swift ReasoningEffort.swift -o "$test_directory/$library_name"
 "$compiler" -parse-as-library -swift-version 6 -strict-concurrency=complete \
     "${platform_options[@]}" -module-name NoctisResponseActivityTests -module-cache-path "$test_directory/cache" \
-    NoctisResponseActivity.swift NoctisToolActivitySummary.swift NoctisResponseActivityTests.swift \
+    NoctisResponseActivity.swift NoctisReasoningRequest.swift NoctisToolActivitySummary.swift \
+    NoctisResponseActivityTests.swift \
     -I "$test_directory" -L "$test_directory" -lNoctis -Xlinker -rpath -Xlinker "$test_directory" \
     -o "$test_directory/tests"
 "$test_directory/tests"

@@ -22,6 +22,8 @@ struct NoctisResponseActivityTests {
         try boundedActivity()
         try webSourceSummaries()
         try encoding()
+        try reasoningSnapshots()
+        reasoningPreferencePersistence()
         print("Response activity: ordering, lifecycle, bounds, source summaries and persistence tests passed")
     }
 
@@ -186,5 +188,44 @@ struct NoctisResponseActivityTests {
     static func json(_ object: Any) throws -> String {
         let data = try JSONSerialization.data(withJSONObject: object, options: [.sortedKeys])
         return String(decoding: data, as: UTF8.self)
+    }
+
+    static func reasoningSnapshots() throws {
+        let selection = NoctisReasoningRequest(selection: .automatic, prompt: "Bonjour")
+        check(selection.requested == .automatic && selection.resolved == .fast,
+              "Auto is resolved once before the request, while preserving the original choice")
+        var activity = NoctisResponseActivity(startedAt: start, reasoningRequest: selection)
+        activity.observe(.toolStarted(id: "one", name: "web_search", arguments: "{}"))
+        activity.finish(.failed)
+        let restored = NoctisResponseActivity.decode(activity.encoded())
+        check(restored?.reasoningRequest == selection,
+              "A retry after tool execution must recover the original resolved effort")
+        let changedSelection = NoctisReasoningRequest(selection: .deep, prompt: "Bonjour")
+        check(restored?.reasoningRequest != changedSelection,
+              "Changing the next request's preference must not rewrite a stored retry")
+
+        let data = try JSONEncoder().encode(activity)
+        var legacy = try JSONSerialization.jsonObject(with: data) as? [String: Any] ?? [:]
+        legacy.removeValue(forKey: "reasoningRequest")
+        let legacyData = try JSONSerialization.data(withJSONObject: legacy)
+        let legacyActivity = NoctisResponseActivity.decode(legacyData)
+        check(legacyActivity != nil && legacyActivity?.reasoningRequest == nil,
+              "Existing saved response activity remains readable without reasoning metadata")
+        check(legacyActivity?.tools == activity.tools && legacyActivity?.phase == .failed,
+              "Adding reasoning metadata must not discard saved tools or failure status")
+    }
+
+    static func reasoningPreferencePersistence() {
+        let suite = "NoctisReasoningTests-\(UUID().uuidString)"
+        guard let defaults = UserDefaults(suiteName: suite) else { preconditionFailure("No test defaults") }
+        defer { defaults.removePersistentDomain(forName: suite) }
+        check(NoctisReasoningPreference.load(from: defaults) == .automatic, "New installs use Auto")
+        for effort in ReasoningEffort.allCases {
+            NoctisReasoningPreference.save(effort, to: defaults)
+            check(NoctisReasoningPreference.load(from: defaults) == effort, "A selected mode survives a relaunch")
+        }
+        defaults.set("unknown-future-mode", forKey: NoctisReasoningPreference.key)
+        check(NoctisReasoningPreference.load(from: defaults) == .automatic,
+              "An unsupported saved value must recover to Auto")
     }
 }

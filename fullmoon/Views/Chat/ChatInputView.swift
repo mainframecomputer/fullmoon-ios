@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Noctis
 
 struct ChatInputView: View {
     @Environment(AppManager.self) private var appManager
@@ -13,6 +14,7 @@ struct ChatInputView: View {
     @ScaledMetric(relativeTo: .body) private var textScale = 1.0
 
     @Binding var prompt: String
+    @Binding var reasoningEffort: ReasoningEffort
     var isEnabled: Bool
     var isSending = false
     var isStopping = false
@@ -29,7 +31,7 @@ struct ChatInputView: View {
     var body: some View {
         let appearance = appManager.appearance
 
-        HStack(alignment: .bottom, spacing: 10) {
+        VStack(alignment: .leading, spacing: 2) {
             TextField("chat.input.placeholder", text: $prompt, axis: .vertical)
                 .font(.system(size: appearance.fontSize * textScale))
                 .lineLimit(1...6)
@@ -62,57 +64,12 @@ struct ChatInputView: View {
                 }
                 #endif
 
-            // Dynamic Action Button (Send / Stop / Loading)
-            Button {
-                appManager.playHaptic()
-                if isSending {
-                    onStop?()
-                } else if sendEnabled {
-                    onSend()
-                }
-            } label: {
-                ZStack {
-                    if isLoading || isStopping {
-                        ProgressView()
-                            .controlSize(.small)
-                    } else if isSending {
-                        Image(systemName: "stop.fill")
-                            .font(.system(size: 13, weight: .bold))
-                            .foregroundStyle(.white)
-                            .frame(width: 32, height: 32)
-                            .background(Color.red.gradient, in: Circle())
-                    } else {
-                        Image(systemName: "arrow.up")
-                            .font(.system(size: 15, weight: .bold))
-                            .foregroundStyle(sendEnabled ? .white : Color.secondary.opacity(0.5))
-                            .frame(width: 32, height: 32)
-                            .background(
-                                sendEnabled
-                                    ? AnyShapeStyle(appManager.appTintColor.getColor().gradient)
-                                    : AnyShapeStyle(Color.secondary.opacity(0.12)),
-                                in: Circle()
-                            )
-                    }
-                }
-                .frame(width: 44, height: 44)
-                .contentShape(Circle())
+            HStack(spacing: 10) {
+                NoctisReasoningMenu(selection: $reasoningEffort, isEnabled: !isSending && !isStopping)
+                    .padding(.leading, 4)
+                Spacer(minLength: 8)
+                primaryButton
             }
-            .buttonStyle(.plain)
-            .disabled(isSending ? (isStopping || onStop == nil) : !sendEnabled)
-            .accessibilityLabel(
-                isSending
-                    ? LocalizedStringResource("chat.input.stop.accessibility.label")
-                    : LocalizedStringResource("chat.input.send.accessibility.label")
-            )
-            .accessibilityValue(status)
-            .accessibilityHint(
-                isSending
-                    ? LocalizedStringResource("chat.input.stop.accessibility.hint")
-                    : LocalizedStringResource("chat.input.send.accessibility.hint")
-            )
-            #if os(macOS)
-            .keyboardShortcut(.return, modifiers: .command)
-            #endif
         }
         .animation(
             reduceMotion || appManager.appearance.reduceAnimations ? nil : .spring(response: 0.3, dampingFraction: 0.75),
@@ -123,6 +80,59 @@ struct ChatInputView: View {
         .background {
             ComposerBackground()
         }
+    }
+
+    private var primaryButton: some View {
+        Button {
+            appManager.playHaptic()
+            if isSending {
+                onStop?()
+            } else if sendEnabled {
+                onSend()
+            }
+        } label: {
+            ZStack {
+                if isLoading || isStopping {
+                    ProgressView()
+                        .controlSize(.small)
+                } else if isSending {
+                    Image(systemName: "stop.fill")
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundStyle(.white)
+                        .frame(width: 32, height: 32)
+                        .background(Color.red.gradient, in: Circle())
+                } else {
+                    Image(systemName: "arrow.up")
+                        .font(.system(size: 15, weight: .bold))
+                        .foregroundStyle(sendEnabled ? .white : Color.secondary.opacity(0.5))
+                        .frame(width: 32, height: 32)
+                        .background(
+                            sendEnabled
+                                ? AnyShapeStyle(appManager.appTintColor.getColor().gradient)
+                                : AnyShapeStyle(Color.secondary.opacity(0.12)),
+                            in: Circle()
+                        )
+                }
+            }
+            .frame(width: 44, height: 44)
+            .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .disabled(isSending ? (isStopping || onStop == nil) : !sendEnabled)
+        .accessibilityLabel(
+            isSending
+                ? LocalizedStringResource("chat.input.stop.accessibility.label")
+                : LocalizedStringResource("chat.input.send.accessibility.label")
+        )
+        .accessibilityValue(status)
+        .accessibilityHint(
+            isSending
+                ? LocalizedStringResource("chat.input.stop.accessibility.hint")
+                : LocalizedStringResource("chat.input.send.accessibility.hint")
+        )
+        #if os(macOS)
+        .keyboardShortcut(.return, modifiers: .command)
+        #endif
     }
 }
 
@@ -157,6 +167,7 @@ private struct ComposerBackground: View {
 
 private struct ComposerPreview: View {
     @State private var prompt: String
+    @State private var reasoningEffort = ReasoningEffort.automatic
     @FocusState private var isPromptFocused: Bool
 
     var isEnabled = true
@@ -173,6 +184,7 @@ private struct ComposerPreview: View {
     var body: some View {
         ChatInputView(
             prompt: $prompt,
+            reasoningEffort: $reasoningEffort,
             isEnabled: isEnabled,
             isSending: isSending,
             isStopping: isStopping,

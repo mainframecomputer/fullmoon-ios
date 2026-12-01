@@ -2,7 +2,7 @@
 import SwiftUI
 
 @MainActor
-struct NoctisChatComposer: View {
+struct NoctisChatComposer<Accessory: View>: View {
     @Binding var prompt: String
     @Binding var focused: Bool
     let isGenerating: Bool
@@ -10,9 +10,10 @@ struct NoctisChatComposer: View {
     let canSend: Bool
     let onSend: () -> Void
     let onStop: () -> Void
+    let accessory: Accessory
 
     var body: some View {
-        HStack(alignment: .bottom, spacing: 12) {
+        VStack(alignment: .leading, spacing: 4) {
             ZStack(alignment: .topLeading) {
                 if prompt.isEmpty {
                     Text(NoctisStrings.text("composer.placeholder"))
@@ -27,7 +28,11 @@ struct NoctisChatComposer: View {
             .padding(.leading, 4)
             .frame(maxWidth: .infinity, alignment: .leading)
 
-            primaryButton
+            HStack(spacing: 12) {
+                accessory
+                Spacer(minLength: 8)
+                primaryButton
+            }
         }
         .padding(12)
         .modifier(NoctisGlassSurface(shape: RoundedRectangle(cornerRadius: 28)))

@@ -99,6 +99,7 @@ struct ChatView: View {
 
                 ChatInputView(
                     prompt: $viewModel.prompt,
+                    reasoningEffort: $viewModel.reasoningEffort,
                     isEnabled: viewModel.isInputEnabled,
                     isSending: viewModel.isSending,
                     isStopping: viewModel.isStopping,
@@ -123,7 +124,7 @@ struct ChatView: View {
                     viewModel.regenerate(message, in: currentThread, context: modelContext)
                 },
                 onRetry: { message in
-                    viewModel.regenerate(message, in: currentThread, context: modelContext)
+                    viewModel.regenerate(message, in: currentThread, context: modelContext, preservingReasoning: true)
                 },
                 onEdit: { message in
                     viewModel.editUserMessage(message, in: currentThread, context: modelContext)

@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Native presentation only. The host supplies its transcript, status and all side effects.
 @MainActor
-public struct NoctisChatView<Transcript: View, Status: View>: View {
+public struct NoctisChatView<Transcript: View, Status: View, ComposerAccessory: View>: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Binding private var prompt: String
@@ -30,6 +30,7 @@ public struct NoctisChatView<Transcript: View, Status: View>: View {
     private let onSettings: () -> Void
     private let transcript: Transcript
     private let status: Status
+    private let composerAccessory: ComposerAccessory
 
     public init(
         prompt: Binding<String>,
@@ -50,7 +51,8 @@ public struct NoctisChatView<Transcript: View, Status: View>: View {
         onDeleteConversation: @escaping (UUID) -> Void,
         onSettings: @escaping () -> Void,
         @ViewBuilder transcript: () -> Transcript,
-        @ViewBuilder status: () -> Status
+        @ViewBuilder status: () -> Status,
+        @ViewBuilder composerAccessory: () -> ComposerAccessory = { EmptyView() }
     ) {
         self._prompt = prompt
         self.title = title
@@ -71,6 +73,7 @@ public struct NoctisChatView<Transcript: View, Status: View>: View {
         self.onSettings = onSettings
         self.transcript = transcript()
         self.status = status()
+        self.composerAccessory = composerAccessory()
     }
 
     public var body: some View {
@@ -160,7 +163,8 @@ public struct NoctisChatView<Transcript: View, Status: View>: View {
                     isStopping: isStopping,
                     canSend: canSend,
                     onSend: onSend,
-                    onStop: onStop
+                    onStop: onStop,
+                    accessory: composerAccessory
                 )
             }
             .padding(.horizontal, 12)
