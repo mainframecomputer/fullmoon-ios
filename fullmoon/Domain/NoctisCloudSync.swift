@@ -39,8 +39,7 @@ final class NoctisCloudSync {
     func refreshStatus() {
         guard enabled, !isWorking, let store else { return }
         do {
-            let dirty = try store.hasLocalChanges(includeProfile: includeProfile)
-            if isGenerating || dirty { state = .pending }
+            if try isGenerating || store.hasLocalChanges(includeProfile: includeProfile) { state = .pending }
         } catch { state = .failed(NoctisSyncError.storage.message) }
     }
     var includeProfile: Bool {
@@ -166,8 +165,7 @@ final class NoctisCloudSync {
             try requireActive(token)
             lastSuccess = Date()
             defaults.set(lastSuccess, forKey: "noctis.cloud.lastSuccess")
-            let dirty = try store.hasLocalChanges(includeProfile: includeProfile)
-            state = isGenerating || dirty ? .pending : .synchronized
+            state = try isGenerating || store.hasLocalChanges(includeProfile: includeProfile) ? .pending : .synchronized
         } catch { await handle(error, token: token) }
     }
 

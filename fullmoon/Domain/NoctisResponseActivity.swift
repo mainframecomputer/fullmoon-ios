@@ -44,10 +44,8 @@ struct NoctisResponseActivity: Codable, Equatable, Sendable {
             phase = activeTool == nil ? .responding : .usingTools
         case .reasoningDelta(let text):
             guard !text.isEmpty else { return }
-            let remaining = Self.reasoningLimit - reasoning.count
-            reasoning.append(contentsOf: text.prefix(max(0, remaining)))
-            reasoningTruncated = reasoningTruncated || text.count > remaining
             phase = activeTool == nil ? .thinking : .usingTools
+            appendReasoning(text)
         case let .toolStarted(id, name, arguments):
             startTool(id: id, name: name, arguments: arguments, at: date)
         case let .toolCompleted(id, name, result, isError):
@@ -79,6 +77,20 @@ struct NoctisResponseActivity: Codable, Equatable, Sendable {
     static func decode(_ data: Data?) -> Self? {
         guard let data, data.count <= 2_000_000 else { return nil }
         return try? JSONDecoder().decode(Self.self, from: data)
+    }
+
+    private mutating func appendReasoning(_ text: String) {
+        guard !reasoningTruncated else { return }
+        // UTF-8 length is an upper bound on the number of characters. Most deltas
+        // fit without walking the entire accumulated string to count graphemes.
+        if reasoning.utf8.count <= Self.reasoningLimit - text.utf8.count {
+            reasoning.append(text)
+            return
+        }
+        let remaining = max(0, Self.reasoningLimit - reasoning.count)
+        let prefix = text.prefix(remaining)
+        reasoning.append(contentsOf: prefix)
+        reasoningTruncated = prefix.endIndex != text.endIndex
     }
 
     private mutating func startTool(id: String, name: String, arguments: String, at date: Date) {

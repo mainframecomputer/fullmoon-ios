@@ -121,6 +121,13 @@ NoctisAI/
 ```
 
 Ouvrir `fullmoon.xcodeproj`, sélectionner la cible Mac ou iPhone et lancer l’application.
+Pour tester ensemble les modifications locales de Fullmoon et du moteur, ouvrir
+`Fullmoon-Local.xcworkspace` avec les deux dépôts disposés comme ci-dessus. Ce workspace
+compile le package voisin `../NoctisAi`. Pour comparer la latence sur iPhone, utiliser
+la configuration Release, le même mode de raisonnement et le même fil de discussion.
+La catégorie `Inference` de la console indique le délai entre l’envoi et le premier
+texte reçu par l’interface, ainsi que le nombre de tokens traités et réutilisés par MLX.
+
 Sur Mac, le modèle GPT reçoit et génère du texte ; cet essai n’ajoute pas de traitement
 d’images ou d’audio.
 

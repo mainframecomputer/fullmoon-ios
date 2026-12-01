@@ -9,17 +9,17 @@ final class NoctisIdentitySession {
     private var threadID: UUID?
     private var personalContext = ""
 
-    func changed(thread: UUID, in context: ModelContext) throws -> Bool {
-        try threadID != thread || personalContext != NoctisUserIdentity.promptContext(in: context)
-    }
-
-    func reset(_ service: any AIModelService, history: [AIChatMessage], in context: ModelContext) async throws {
+    func prepare(
+        _ service: any AIModelService, for thread: UUID, in context: ModelContext,
+        forceReset: Bool, history: () -> [AIChatMessage]
+    ) async throws {
         let personal = try NoctisUserIdentity.promptContext(in: context)
-        let contextualHistory = personal.isEmpty ? history : [.init(role: .system, content: personal)] + history
+        guard forceReset || threadID != thread || personalContext != personal else { return }
+        let messages = history()
+        let contextualHistory = personal.isEmpty ? messages : [.init(role: .system, content: personal)] + messages
         try await service.resetConversation(history: contextualHistory)
         // Retain the exact context sent, even if the profile changes during the await.
         personalContext = personal
+        threadID = thread
     }
-
-    func confirm(thread: UUID) { threadID = thread }
 }

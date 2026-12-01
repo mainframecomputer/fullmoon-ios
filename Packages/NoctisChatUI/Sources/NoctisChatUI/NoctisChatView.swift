@@ -14,7 +14,7 @@ public struct NoctisChatView<Transcript: View, Status: View, ComposerAccessory: 
 
     private let title: String
     private let modelName: String
-    private let conversations: [NoctisConversationSummary]
+    private let conversations: (Bool) -> [NoctisConversationSummary]
     private let selectedConversationID: UUID?
     private let isEmpty: Bool
     private let isGenerating: Bool
@@ -36,7 +36,8 @@ public struct NoctisChatView<Transcript: View, Status: View, ComposerAccessory: 
         prompt: Binding<String>,
         title: String,
         modelName: String,
-        conversations: [NoctisConversationSummary],
+        conversations: @autoclosure @escaping () -> [NoctisConversationSummary],
+        searchableConversations: (() -> [NoctisConversationSummary])? = nil,
         selectedConversationID: UUID?,
         isEmpty: Bool,
         isGenerating: Bool,
@@ -57,7 +58,10 @@ public struct NoctisChatView<Transcript: View, Status: View, ComposerAccessory: 
         self._prompt = prompt
         self.title = title
         self.modelName = modelName
-        self.conversations = conversations
+        self.conversations = { needsSearchText in
+            if needsSearchText, let searchableConversations { return searchableConversations() }
+            return conversations()
+        }
         self.selectedConversationID = selectedConversationID
         self.isEmpty = isEmpty
         self.isGenerating = isGenerating

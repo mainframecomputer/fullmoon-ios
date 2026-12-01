@@ -186,19 +186,27 @@ actor TestCloud: NoctisCloudTransport {
         let service = TestNoctisService()
         let thread = UUID()
         let history = [AIChatMessage(role: .user, content: "Question"), .init(role: .assistant, content: "Answer")]
-        check(try session.changed(thread: thread, in: context))
-        try await session.reset(service, history: history, in: context)
-        session.confirm(thread: thread)
+        var historyReads = 0
+        let loadHistory = {
+            historyReads += 1
+            return history
+        }
+        try await session.prepare(service, for: thread, in: context, forceReset: false, history: loadHistory)
         let transmitted = await service.history
         check(transmitted.count == history.count + 1 && transmitted[0].role == .system)
         check(transmitted[0].content.contains("Context test name"))
         check(Array(transmitted.dropFirst()) == history, "Visible conversation history must remain unchanged")
         check(try context.fetchCount(FetchDescriptor<Message>()) == 0, "Personalization must not create visible messages")
-        check(try !session.changed(thread: thread, in: context))
+        try await session.prepare(service, for: thread, in: context, forceReset: false, history: loadHistory)
+        check(historyReads == 1, "Continuing the same session must not rebuild its history")
         profile.personalizationEnabled = false
-        check(try session.changed(thread: thread, in: context))
-        try await session.reset(service, history: history, in: context)
+        try await session.prepare(service, for: thread, in: context, forceReset: false, history: loadHistory)
+        check(historyReads == 2)
         check(await service.history == history)
+        try await session.prepare(service, for: thread, in: context, forceReset: true, history: loadHistory)
+        check(historyReads == 3, "An interrupted or regenerated turn must restore its history")
+        try await session.prepare(service, for: UUID(), in: context, forceReset: false, history: loadHistory)
+        check(historyReads == 4, "Switching conversations must restore the selected thread")
     }
 
     @MainActor static func authentication() async {

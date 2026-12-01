@@ -71,7 +71,8 @@ struct NoctisChatWorkspace: View {
             prompt: $viewModel.prompt,
             title: viewModel.chatTitle(for: currentThread),
             modelName: modelName,
-            conversations: conversationSummaries,
+            conversations: self.conversationSummaries(includingSearchText: false),
+            searchableConversations: { conversationSummaries(includingSearchText: true) },
             selectedConversationID: currentThread?.id,
             isEmpty: currentThread?.messages.isEmpty ?? true,
             isGenerating: viewModel.isSending,
@@ -137,16 +138,17 @@ struct NoctisChatWorkspace: View {
             ?? NoctisConfiguration.modelID
     }
 
-    private var conversationSummaries: [NoctisConversationSummary] {
+    private func conversationSummaries(includingSearchText: Bool) -> [NoctisConversationSummary] {
         threads.filter { !$0.isDeleted }.map { thread in
             let title = viewModel.chatTitle(for: thread)
-            let preview = thread.sortedMessages.last?.content
-                .replacingOccurrences(of: "\n", with: " ") ?? ""
-            let searchText = ([title] + thread.messages.map(\.content)).joined(separator: "\n")
+            let last = thread.messages.max { $0.timestamp < $1.timestamp }
+            let preview = last.map { String($0.content.prefix(120)).replacingOccurrences(of: "\n", with: " ") } ?? ""
+            let searchText = includingSearchText
+                ? ([title] + thread.messages.map(\.content)).joined(separator: "\n") : nil
             return NoctisConversationSummary(
                 id: thread.id,
                 title: title,
-                preview: String(preview.prefix(120)),
+                preview: preview,
                 searchText: searchText
             )
         }

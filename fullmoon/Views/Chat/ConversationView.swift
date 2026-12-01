@@ -5,7 +5,6 @@
 //  Created by Xavier on 16/12/2024.
 //
 
-import MarkdownUI
 import AIEffectsKit
 import SwiftUI
 
@@ -28,8 +27,7 @@ struct ConversationView: View {
 
     var body: some View {
         let sorted = thread.sortedMessages
-        let isGenerating = generatingMessageID != nil
-        let activeMessage = sorted.first { $0.id == generatingMessageID }
+        let isGenerating = generatingMessageID.map { id in sorted.contains { $0.id == id } } ?? false
 
         ScrollViewReader { proxy in
             ZStack(alignment: .bottom) {
@@ -65,6 +63,12 @@ struct ConversationView: View {
                     )
                 }
                 .modifier(ConversationScrollTracking(followsResponse: $followsResponse, isUserScrolling: $isUserScrolling))
+                .onScrollGeometryChange(for: CGFloat.self) { geometry in
+                    geometry.contentSize.height
+                } action: { _, _ in
+                    guard isGenerating, followsResponse, !isUserScrolling else { return }
+                    proxy.scrollTo(bottomAnchorID, anchor: .bottom)
+                }
                 #if os(iOS)
                 .scrollDismissesKeyboard(.interactively)
                 #endif
@@ -116,26 +120,14 @@ struct ConversationView: View {
                 proxy.scrollTo(bottomAnchorID, anchor: .bottom)
             }
             .onChange(of: generatingMessageID) {
-                guard followsResponse, let id = generatingMessageID,
-                      thread.messages.contains(where: { $0.id == id }) else { return }
+                guard followsResponse, isGenerating else { return }
                 proxy.scrollTo(bottomAnchorID, anchor: .bottom)
-            }
-            .onChange(of: activeMessage?.content) {
-                followActivity(using: proxy)
-            }
-            .onChange(of: activeMessage?.activityData) {
-                followActivity(using: proxy)
             }
         }
     }
 
     private var messageSpacing: CGFloat {
         usesChatGPTLayout ? 24 : appManager.appearance.density.spacing
-    }
-
-    private func followActivity(using proxy: ScrollViewProxy) {
-        guard generatingMessageID != nil, followsResponse, !isUserScrolling else { return }
-        proxy.scrollTo(bottomAnchorID, anchor: .bottom)
     }
 }
 

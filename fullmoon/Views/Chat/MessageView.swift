@@ -27,9 +27,6 @@ struct MessageView: View {
     @State private var copied = false
     @State private var showDeleteConfirmation = false
     @State private var responseVisible = false
-    @State private var markdownContent = MarkdownContent("")
-    @State private var animatedText = AnimatedTextRelay()
-    @State private var animatedTextRun = 0
     @State private var activity: NoctisResponseActivity?
 
     private var isUser: Bool {
@@ -148,28 +145,8 @@ struct MessageView: View {
         } message: {
             Text("message.delete.confirmation.description")
         }
-        .onChange(of: message.content, initial: true) { _, content in
-            if !isUser {
-                markdownContent = MarkdownContent(content)
-                if isStreaming {
-                    animatedText.update(with: content)
-                }
-            }
-        }
         .onChange(of: message.activityData, initial: true) { _, data in
             activity = NoctisResponseActivity.decode(data)
-        }
-        .onChange(of: isStreaming, initial: true) { _, streaming in
-            if streaming {
-                animatedText.reset()
-                animatedTextRun += 1
-                animatedText.update(with: message.content)
-            } else {
-                animatedText.finish()
-            }
-        }
-        .onDisappear {
-            animatedText.finish()
         }
         .accessibilityElement(children: .contain)
     }
@@ -209,14 +186,14 @@ struct MessageView: View {
             } else if isStreaming && appearance.aiEffectsEnabled
                         && appearance.aiTextRenderingMode == .animatedText
                         && appearance.streamEffect != .none && !reducesAnimations {
-                StreamText(animatedText.stream, style: appearance.streamTextStyle)
-                    .id(animatedTextRun)
+                AnimatedMessageText(text: message.content, style: appearance.streamTextStyle)
                     .font(.system(size: appearance.fontSize * textScale))
                     .textSelection(.enabled)
                     .accessibilityLabel(accessibilityDescription)
             } else {
                 // MarkdownUI preserves unchanged blocks; keep the same renderer when streaming ends.
-                Markdown(markdownContent)
+                MessageMarkdown(source: message.content)
+                    .equatable()
                     .markdownTextStyle {
                         FontSize(appearance.fontSize * textScale)
                     }
@@ -229,7 +206,7 @@ struct MessageView: View {
                         transaction.animation = nil
                         transaction.disablesAnimations = true
                     }
-                    .opacity(responseVisible || reducesAnimations ? 1 : 0)
+                    .opacity(isStreaming || responseVisible || reducesAnimations ? 1 : 0)
                     .animation(reducesAnimations ? nil : .easeOut(duration: 0.18), value: responseVisible)
                     .onAppear { responseVisible = true }
                     .onDisappear { responseVisible = false }
@@ -285,40 +262,46 @@ struct MessageView: View {
     }
 }
 
-private final class AnimatedTextRelay: @unchecked Sendable {
-    private(set) var stream: AsyncStream<String>
-    private var continuation: AsyncStream<String>.Continuation?
-    private var delivered = ""
+private struct MessageMarkdown: View, Equatable {
+    let source: String
 
-    init() {
-        let pair = AsyncStream<String>.makeStream()
-        stream = pair.stream
-        continuation = pair.continuation
-    }
+    var body: some View { Markdown(source) }
+}
 
-    func reset() {
-        continuation?.finish()
-        let pair = AsyncStream<String>.makeStream()
-        stream = pair.stream
-        continuation = pair.continuation
-        delivered = ""
-    }
+private struct AnimatedMessageText: View {
+    let text: String
+    let style: StreamTextStyle
+    @State private var relay: AnimatedTextRelay?
 
-    func update(with content: String) {
-        guard content.hasPrefix(delivered) else {
-            reset()
-            continuation?.yield(content)
-            delivered = content
-            return
+    var body: some View {
+        ZStack(alignment: .leading) {
+            if let relay {
+                StreamText(relay.stream, style: style)
+                    .id(ObjectIdentifier(relay))
+            } else {
+                Text(verbatim: text)
+            }
         }
-        let suffix = content.dropFirst(delivered.count)
-        guard !suffix.isEmpty else { return }
-        continuation?.yield(String(suffix))
-        delivered = content
+        .onChange(of: text, initial: true) { previous, current in
+            if let relay, current.utf8.starts(with: previous.utf8) {
+                let suffix = current.utf8.dropFirst(previous.utf8.count)
+                if !suffix.isEmpty, let delta = String(bytes: suffix, encoding: .utf8) {
+                    relay.continuation.yield(delta)
+                }
+            } else {
+                relay?.continuation.finish()
+                let next = AnimatedTextRelay()
+                next.continuation.yield(current)
+                relay = next
+            }
+        }
+        .onDisappear {
+            relay?.continuation.finish()
+            relay = nil
+        }
     }
+}
 
-    func finish() {
-        continuation?.finish()
-        continuation = nil
-    }
+private final class AnimatedTextRelay {
+    let (stream, continuation) = AsyncStream<String>.makeStream()
 }

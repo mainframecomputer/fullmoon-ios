@@ -13,6 +13,9 @@ build/
 # Local Xcode configuration files
 xcuserdata/
 *.xcworkspace
+!Fullmoon-Local.xcworkspace/
+Fullmoon-Local.xcworkspace/*
+!Fullmoon-Local.xcworkspace/contents.xcworkspacedata
 !fullmoon.xcodeproj/project.xcworkspace/
 fullmoon.xcodeproj/project.xcworkspace/*
 !fullmoon.xcodeproj/project.xcworkspace/xcshareddata/
