@@ -1,0 +1,36 @@
+/* Created by Sébastien DAGUIN */
+
+"title" = "Signaler une réponse";
+"description" = "Aidez-nous à améliorer Noctis en nous indiquant le problème rencontré.";
+"category" = "Motif";
+"choose" = "Choisir un motif";
+"comment" = "Commentaire facultatif";
+"include" = "Joindre ma question et la réponse de Noctis au signalement.";
+"redact" = "Relisez et modifiez ces extraits. Retirez toute information personnelle. Seul le texte affiché ici sera joint.";
+"question" = "Question";
+"answer" = "Réponse de Noctis";
+"destination" = "Votre messagerie recevra le brouillon. Si vous l’envoyez, l’assistance Noctis recevra votre adresse e-mail et le signalement pour examiner le problème.";
+"preview" = "Aperçu du signalement";
+"copy" = "Copier le signalement";
+"copied" = "Signalement copié.";
+"compose" = "Préparer l’e-mail";
+"subject" = "Signalement Noctis Chat";
+"unavailable" = "La messagerie est indisponible. Réessayez ou copiez l’aperçu pour l’envoyer à l’adresse ci-dessus.";
+"opened" = "Poursuivez dans votre messagerie pour envoyer le signalement.";
+"handedOff" = "Merci. Mail a pris en charge l’envoi. Conservez la référence affichée dans l’aperçu.";
+"saved" = "Brouillon enregistré dans Mail.";
+"vote.up" = "Réponse satisfaisante";
+"vote.down" = "Réponse insatisfaisante";
+"vote.error" = "Impossible d’enregistrer le vote sur cet appareil.";
+"reason.incorrect" = "Réponse incorrecte";
+"reason.incomplete" = "Réponse incomplète";
+"reason.invented" = "Information inventée";
+"reason.sources" = "Sources incorrectes ou inexistantes";
+"reason.misunderstood" = "Mauvaise compréhension de ma demande";
+"reason.instructions" = "Instructions non respectées";
+"reason.repetitive" = "Réponse répétitive";
+"reason.offensive" = "Contenu offensant";
+"reason.dangerous" = "Contenu dangereux";
+"reason.discriminatory" = "Réponse discriminatoire";
+"reason.privacy" = "Atteinte à la confidentialité";
+"reason.other" = "Autre problème";

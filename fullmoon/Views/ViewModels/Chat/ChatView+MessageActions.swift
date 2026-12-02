@@ -11,13 +11,18 @@ import SwiftUI
 
 extension ChatView.ViewModel {
     struct GenerationRequest: Sendable {
+        let questionID: UUID
         let prompt: String
         let reasoning: NoctisReasoningRequest
         let submittedAt: ContinuousClock.Instant
         let startedAt = Date()
 
         var initialActivity: NoctisResponseActivity {
-            NoctisResponseActivity(startedAt: startedAt, reasoningRequest: reasoning)
+            var activity = NoctisResponseActivity(startedAt: startedAt, reasoningRequest: reasoning)
+            activity.questionID = questionID
+            activity.appVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+            activity.buildNumber = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String
+            return activity
         }
     }
 
@@ -57,7 +62,8 @@ extension ChatView.ViewModel {
         let reasoning = previousReasoning
             ?? NoctisReasoningRequest(selection: reasoningEffort, prompt: userMessage.content)
         prepareForRegeneration(targetResponse)
-        let request = GenerationRequest(prompt: userMessage.content, reasoning: reasoning, submittedAt: submittedAt)
+        let request = GenerationRequest(questionID: userMessage.id, prompt: userMessage.content,
+                                        reasoning: reasoning, submittedAt: submittedAt)
         targetResponse.activityData = request.initialActivity.encoded()
 
         do {
@@ -75,6 +81,7 @@ extension ChatView.ViewModel {
     }
 
     private func prepareForRegeneration(_ response: Message) {
+        response.positiveFeedback = nil
         response.content = ""
         response.isInterrupted = false
         response.hasError = false

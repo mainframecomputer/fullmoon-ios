@@ -136,7 +136,7 @@ try:
         simctl('install', device_id, str(app), timeout=90)
         for appearance in ('light', 'dark'):
             simctl('ui', device_id, 'appearance', appearance)
-            scenarios = (None, 'searching', 'completed') if family == 'iPhone' else (None,)
+            scenarios = (None, 'searching', 'completed', 'feedback') if family == 'iPhone' else (None,)
             for scenario in scenarios:
                 environment = dict(launch_environment)
                 if scenario:
@@ -166,7 +166,10 @@ try:
                 capture = {'file': image.name, 'device': device_type['name'],
                            'appearance': appearance, 'width': width, 'height': height,
                            'launch_pid': pid, 'inference_validated': False}
-                if scenario:
+                if scenario == 'feedback':
+                    capture.update(scope='Local report form with synthetic content; no mail composed or sent.',
+                                   fixture=scenario)
+                elif scenario:
                     capture.update(scope='Activity presentation fixture from explicit reducer events; '
                                          'no model, tools or persistent conversation store.',
                                    fixture=scenario, details_expanded=True, animation_frozen=True)

@@ -24,6 +24,18 @@ class Message {
     var isInterrupted: Bool = false
     var hasError: Bool = false
     var activityData: Data?
+    var positiveFeedback: Bool?
+
+    func toggleFeedback(positive: Bool) throws {
+        let previous = positiveFeedback
+        positiveFeedback = previous == positive ? nil : positive
+        do {
+            try modelContext?.save()
+        } catch {
+            positiveFeedback = previous
+            throw error
+        }
+    }
     
     @Relationship(inverse: \Thread.messages) var thread: Thread?
     

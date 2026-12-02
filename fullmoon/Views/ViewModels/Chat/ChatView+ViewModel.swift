@@ -36,6 +36,7 @@ extension ChatView {
 
         private static let logger = Logger(subsystem: "com.sebastiendaguin.NoctisAi", category: "Inference")
         @ObservationIgnored private var noctisService: (any AIModelService)?
+        @ObservationIgnored private let generationModelID: String?
         @ObservationIgnored private let defaults: UserDefaults
         @ObservationIgnored private let makeService: @MainActor () throws -> any AIModelService
         @ObservationIgnored private var generationTask: Task<Void, Never>?
@@ -53,21 +54,22 @@ extension ChatView {
         private let identitySession = NoctisIdentitySession()
         var needsNewSession = false
 
-        init(defaults: UserDefaults = .standard, makeService: @escaping @MainActor () throws -> any AIModelService = {
-            #if os(macOS)
-            guard let search = try EmbeddedSearXNGService.bundled() else {
-                throw EmbeddedSearXNGError.runtimeUnavailable
-            }
-            return MLXModelService(webSearchService: search)
-            #elseif os(iOS)
-            return IOSModelService(preference: .mlx, webSearchService: IOSWebSearchService.shared)
-            #else
-            return MLXModelService()
-            #endif
-        }) {
+        init(defaults: UserDefaults = .standard, makeService: (@MainActor () throws -> any AIModelService)? = nil) {
             self.defaults = defaults
+            generationModelID = makeService == nil ? NoctisConfiguration.modelID : nil
             reasoningEffort = NoctisReasoningPreference.load(from: defaults)
-            self.makeService = makeService
+            self.makeService = makeService ?? {
+                #if os(macOS)
+                guard let search = try EmbeddedSearXNGService.bundled() else {
+                    throw EmbeddedSearXNGError.runtimeUnavailable
+                }
+                return MLXModelService(webSearchService: search)
+                #elseif os(iOS)
+                return IOSModelService(preference: .mlx, webSearchService: IOSWebSearchService.shared)
+                #else
+                return MLXModelService()
+                #endif
+            }
         }
 
         // MARK: - Model Loading
@@ -127,11 +129,11 @@ extension ChatView {
             let submittedAt = ContinuousClock.now
             let text = prompt.trimmingCharacters(in: .whitespacesAndNewlines)
             let thread = selectedThread ?? Thread()
-            let request = GenerationRequest(
-                prompt: text, reasoning: NoctisReasoningRequest(selection: reasoningEffort, prompt: text),
-                submittedAt: submittedAt
-            )
             let userMessage = Message(role: .user, content: text)
+            let request = GenerationRequest(
+                questionID: userMessage.id, prompt: text,
+                reasoning: NoctisReasoningRequest(selection: reasoningEffort, prompt: text), submittedAt: submittedAt
+            )
             let response = Message(role: .assistant, content: "")
             response.activityData = request.initialActivity.encoded()
             if selectedThread == nil { context.insert(thread) }
@@ -273,7 +275,6 @@ extension ChatView {
         private static func seconds(_ duration: Duration) -> Double {
             Double(duration.components.seconds) + Double(duration.components.attoseconds) / 1e18
         }
-
     }
 }
 
@@ -293,6 +294,7 @@ extension ChatView.ViewModel {
         firstText = nil
         characterCount = 0
         pendingActivity = request.initialActivity
+        pendingActivity?.modelIdentifier = generationModelID
         activityIsDirty = false
     }
 

@@ -24,6 +24,8 @@ struct MessageView: View {
     var onBranch: (() -> Void)? = nil
     var usesChatGPTLayout = false
 
+    @State private var showingReport = false
+    @State private var voteSaveFailed = false
     @State private var copied = false
     @State private var showDeleteConfirmation = false
     @State private var responseVisible = false
@@ -98,6 +100,11 @@ struct MessageView: View {
                             onBranch: onBranch,
                             onRequestDelete: onDelete.map { _ in { showDeleteConfirmation = true } }
                         )
+                        if canRate {
+                            Button { showingReport = true } label: {
+                                Label { Text("title", tableName: "Feedback") } icon: { Image(systemName: "flag") }
+                            }
+                        }
                     }
                     .intelligenceGlow(
                         colors: appearance.intelligenceGlowPalette.colors,
@@ -122,16 +129,29 @@ struct MessageView: View {
                         copied: copied,
                         targetSize: actionTargetSize,
                         onCopy: copyContent,
-                        onRegenerate: onRegenerate
+                        onRegenerate: onRegenerate,
+                        onReport: canRate ? { showingReport = true } : nil
                     )
                         .padding(.top, 2)
                         .padding(.leading, appearance.messageStyle == .bubbles ? 4 : 0)
+                }
+                if canRate {
+                    HStack(spacing: 8) {
+                        feedbackButton(positive: true)
+                        feedbackButton(positive: false)
+                    }
                 }
             }
 
             if !isUser && !usesChatGPTLayout {
                 Spacer(minLength: 24)
             }
+        }
+        .sheet(isPresented: $showingReport) {
+            NoctisReportView(message: message, activity: activity)
+        }
+        .alert(Text("vote.error", tableName: "Feedback"), isPresented: $voteSaveFailed) {
+            Button("OK") {}
         }
         .confirmationDialog(
             "message.delete.confirmation.title",
@@ -259,6 +279,37 @@ struct MessageView: View {
         } else {
             return String(localized: "message.accessibility.default \(author) \(message.content)")
         }
+    }
+}
+
+private extension MessageView {
+    var canRate: Bool {
+        guard message.role == .assistant, !isStreaming, !message.isInterrupted, !message.hasError,
+              !message.content.isEmpty else { return false }
+        if message.activityData != nil { return activity?.phase == .completed }
+        return true
+    }
+
+    func feedbackButton(positive: Bool) -> some View {
+        let selected = message.positiveFeedback == positive
+        let symbol = positive ? "hand.thumbsup" : "hand.thumbsdown"
+        return Button {
+            do {
+                try message.toggleFeedback(positive: positive)
+                appManager.playHaptic()
+                if !positive && !selected { showingReport = true }
+            } catch {
+                voteSaveFailed = true
+            }
+        } label: {
+            Image(systemName: selected ? symbol + ".fill" : symbol)
+                .foregroundStyle(selected ? Color.accentColor : Color.secondary)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(positive ? "vote.up" : "vote.down", tableName: "Feedback"))
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
 

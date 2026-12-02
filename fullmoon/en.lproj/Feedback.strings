@@ -1,0 +1,36 @@
+/* Created by Sébastien DAGUIN */
+
+"title" = "Report a reply";
+"description" = "Help us improve Noctis by describing the problem you encountered.";
+"category" = "Reason";
+"choose" = "Choose a reason";
+"comment" = "Optional comment";
+"include" = "Include my question and Noctis’s reply in the report.";
+"redact" = "Review and edit these excerpts. Remove any personal information. Only the text shown here will be attached.";
+"question" = "Question";
+"answer" = "Noctis’s reply";
+"destination" = "Your mail app will receive the draft. If you send it, Noctis support will receive your email address and the report to investigate the issue.";
+"preview" = "Preview the report";
+"copy" = "Copy the report";
+"copied" = "Report copied.";
+"compose" = "Prepare email";
+"subject" = "Noctis Chat report";
+"unavailable" = "Mail is unavailable. Try again or copy the preview and send it to the address above.";
+"opened" = "Continue in your mail app to send the report.";
+"handedOff" = "Thank you. Mail has accepted the message for sending. Keep the reference shown in the preview.";
+"saved" = "Draft saved in Mail.";
+"vote.up" = "Satisfactory reply";
+"vote.down" = "Unsatisfactory reply";
+"vote.error" = "The vote could not be saved on this device.";
+"reason.incorrect" = "Incorrect reply";
+"reason.incomplete" = "Incomplete reply";
+"reason.invented" = "Made-up information";
+"reason.sources" = "Incorrect or nonexistent sources";
+"reason.misunderstood" = "Misunderstood my request";
+"reason.instructions" = "Instructions not followed";
+"reason.repetitive" = "Repetitive reply";
+"reason.offensive" = "Offensive content";
+"reason.dangerous" = "Dangerous content";
+"reason.discriminatory" = "Discriminatory reply";
+"reason.privacy" = "Privacy concern";
+"reason.other" = "Other problem";

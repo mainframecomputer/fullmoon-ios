@@ -127,6 +127,8 @@ struct MessageAssistantActions: View {
     let onCopy: () -> Void
     let onRegenerate: (() -> Void)?
 
+    var onReport: (() -> Void)?
+
     var body: some View {
         HStack(spacing: 8) {
             // Copy
@@ -170,6 +172,17 @@ struct MessageAssistantActions: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("message.button.share.accessibility.label")
+            if let onReport {
+                Button(action: onReport) {
+                    Image(systemName: "flag")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("title", tableName: "Feedback"))
+            }
         }
         .padding(.horizontal, 4)
     }

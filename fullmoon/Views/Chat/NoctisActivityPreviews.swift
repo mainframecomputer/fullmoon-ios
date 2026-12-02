@@ -5,7 +5,7 @@ import SwiftUI
 /// Explicit fixture data for Xcode previews and optional simulator interface captures.
 /// These samples never load a model, run a tool, or write conversation data.
 enum NoctisActivityPreviewScenario: String {
-    case thinking, searching, completed, failed, interrupted
+    case thinking, searching, completed, failed, interrupted, feedback
 
     var isStreaming: Bool { self == .thinking || self == .searching }
 }

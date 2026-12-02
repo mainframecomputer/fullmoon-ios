@@ -121,10 +121,46 @@ actor TestCloud: NoctisCloudTransport {
         await authentication()
         try await synchronization()
         try activityPersistence()
+        try feedback()
         try await profileAndRemoteReset()
         try migration(path: CommandLine.arguments[1], includesProfile: true)
         try migration(path: CommandLine.arguments[2], includesProfile: false)
         print("Identity, context, lock, sync, response activity, conflict, deletion, retry and migration tests passed")
+    }
+
+    @MainActor static func feedback() throws {
+        let store = try NoctisPersistence.makeContainer(inMemory: true)
+        let context = ModelContext(store)
+        let reply = Message(role: .assistant, content: "Synthetic answer")
+        context.insert(reply)
+        try reply.toggleFeedback(positive: true)
+        let reopened = ModelContext(store)
+        let persisted = try reopened.fetch(FetchDescriptor<Message>()).first
+        check(persisted?.positiveFeedback == true, "Vote must survive reopening the context")
+        try reply.toggleFeedback(positive: false)
+        check(reply.positiveFeedback == false)
+        try reply.toggleFeedback(positive: false)
+        check(reply.positiveFeedback == nil)
+
+        var draft = FeedbackDraft()
+        check(draft.body(technicalDetails: []) == nil)
+        draft.reason = .incorrect
+        draft.question = "Private synthetic question"
+        check(!draft.body(technicalDetails: [])!.contains(draft.question))
+        let reference = draft.reference
+        draft.setSharing(true, question: "Synthetic question", answer: reply.content)
+        draft.answer = "Edited excerpt & + # ?"
+        var body = draft.body(technicalDetails: [])!
+        check(body.contains(draft.question) && body.contains(draft.answer) && !body.contains(reply.content))
+        let url = NoctisSupport.mailURL(subject: "Test", body: body)!
+        check(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.last?.value == body)
+        draft.setSharing(false, question: nil, answer: "")
+        draft.comment = String(repeating: "x", count: FeedbackDraft.commentLimit + 1)
+        body = draft.body(technicalDetails: [])!
+        check(draft.question.isEmpty && draft.answer.isEmpty)
+        check(!body.contains("Synthetic question") && !body.contains("Edited excerpt"))
+        check(!body.contains(draft.comment) && draft.reference == reference)
+        check(FeedbackReason.allCases.count == 12)
     }
 
     @MainActor static func testDefaults() -> UserDefaults {

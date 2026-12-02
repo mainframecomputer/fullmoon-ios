@@ -24,6 +24,10 @@ struct NoctisResponseActivity: Codable, Equatable, Sendable {
     private(set) var reasoningTruncated = false
     private(set) var tools: [NoctisToolActivity] = []
     private(set) var omittedToolCount = 0
+    var questionID: UUID?
+    var modelIdentifier: String?
+    var appVersion: String?
+    var buildNumber: String?
     let reasoningRequest: NoctisReasoningRequest?
 
     init(startedAt: Date = .now, reasoningRequest: NoctisReasoningRequest? = nil) {

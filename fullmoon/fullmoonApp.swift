@@ -21,7 +21,9 @@ struct fullmoonApp: App {
         WindowGroup {
             Group {
                 #if DEBUG
-                if let scenario = activityPreviewScenario {
+                if activityPreviewScenario == .feedback {
+                    NoctisFeedbackPreview()
+                } else if let scenario = activityPreviewScenario {
                     NoctisActivityPreviewScreen(scenario: scenario, animate: false)
                 } else {
                     persistentContent

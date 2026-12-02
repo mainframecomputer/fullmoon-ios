@@ -243,6 +243,9 @@ final class NoctisSyncStore {
             let message = byID[value.id] ?? Message(role: role, content: value.content)
             guard message.thread == nil || message.thread?.id == thread.id else { throw NoctisSyncError.invalidData }
             if message.modelContext == nil { context.insert(message) }
+            if message.content != value.content || message.timestamp != value.timestamp {
+                message.positiveFeedback = nil
+            }
             message.id = value.id
             message.role = role
             message.content = value.content

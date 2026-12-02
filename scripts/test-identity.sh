@@ -12,6 +12,7 @@ sdk="${NOCTIS_TEST_SDK:-$(xcrun --show-sdk-path --sdk macosx)}"
 cd "$root"
 # Compile a stable snapshot outside a potentially synchronized Documents folder.
 cp tests/LegacyStoreFixture.swift tests/NoctisIdentityTests.swift "$scratch/"
+cp fullmoon/Feedback/FeedbackDraft.swift "$scratch/"
 cp fullmoon/Domain/Thread.swift fullmoon/Domain/Message.swift "$scratch/"
 cp fullmoon/Domain/NoctisUserProfile.swift fullmoon/Domain/NoctisDeviceAuthenticator.swift "$scratch/"
 cp fullmoon/Domain/NoctisSyncDocument.swift fullmoon/Domain/NoctisSyncStore.swift "$scratch/"
@@ -40,7 +41,7 @@ cd "$scratch"
 "$compiler" -parse-as-library -swift-version 6 -strict-concurrency=complete \
     -target arm64-apple-macos14.0 -sdk "$sdk" -module-name NoctisIdentityTests \
     -Xfrontend -disable-sandbox -module-cache-path "$scratch/cache" \
-    Thread.swift Message.swift \
+    FeedbackDraft.swift Thread.swift Message.swift \
     NoctisUserProfile.swift NoctisDeviceAuthenticator.swift \
     NoctisSyncDocument.swift NoctisSyncStore.swift \
     NoctisCloudTransport.swift NoctisCloudSync.swift \
