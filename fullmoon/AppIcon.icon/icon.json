@@ -1,0 +1,39 @@
+{
+  "fill-specializations" : [
+    {
+      "value" : { "solid" : "srgb:0.005,0.005,0.120,1" }
+    },
+    {
+      "appearance" : "dark",
+      "value" : {
+        "linear-gradient" : ["srgb:0.025,0.030,0.107,1", "srgb:0.007,0.008,0.026,1"]
+      }
+    },
+    {
+      "appearance" : "tinted",
+      "value" : "automatic"
+    }
+  ],
+  "groups" : [
+    {
+      "name" : "Journal ouvert",
+      "layers" : [
+        {
+          "name" : "Feuilles dorées",
+          "image-name" : "JournalPages.png",
+          "fill-specializations" : [
+            { "value" : "automatic" },
+            { "appearance" : "tinted", "value" : { "solid" : "srgb:0.93,0.93,0.93,1" } }
+          ],
+          "glass-specializations" : [
+            { "value" : false },
+            { "appearance" : "tinted", "value" : true }
+          ]
+        }
+      ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.12 },
+      "translucency" : { "enabled" : false, "value" : 0 }
+    }
+  ],
+  "supported-platforms" : { "squares" : "shared" }
+}

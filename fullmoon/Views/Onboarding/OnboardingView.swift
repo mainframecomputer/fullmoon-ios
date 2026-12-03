@@ -77,6 +77,8 @@ struct OnboardingView: View {
                                 .frame(width: 28)
                         }
 
+                        NavigationLink("review.policy.title") { NoctisPrivacyPolicyView() }
+
                         NavigationLink("onboarding.appearance.button.discover") {
                             AppearanceSettingsView()
                         }

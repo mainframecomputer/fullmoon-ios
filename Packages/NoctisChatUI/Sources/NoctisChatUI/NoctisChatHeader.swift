@@ -4,10 +4,8 @@ import SwiftUI
 @MainActor
 struct NoctisChatHeader: View {
     let title: String
-    let modelName: String
     let onSidebar: () -> Void
     let onNewConversation: () -> Void
-    let onSettings: () -> Void
 
     var body: some View {
         HStack(spacing: 12) {
@@ -18,19 +16,10 @@ struct NoctisChatHeader: View {
             )
             .accessibilityIdentifier("noctis.sidebar")
 
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title.isEmpty ? "Noctis" : title)
-                    .font(.headline)
-                    .lineLimit(1)
-                if !modelName.isEmpty {
-                    Text(modelName)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityElement(children: .combine)
+            Text(title.isEmpty ? "Noctis" : title)
+                .font(.headline)
+                .lineLimit(1)
+                .frame(maxWidth: .infinity, alignment: .leading)
 
             NoctisToolbarButton(
                 symbol: "square.and.pencil",
@@ -39,12 +28,6 @@ struct NoctisChatHeader: View {
             )
             .accessibilityIdentifier("noctis.newConversation")
 
-            NoctisToolbarButton(
-                symbol: "gearshape",
-                label: NoctisStrings.text("settings.open"),
-                action: onSettings
-            )
-            .accessibilityIdentifier("noctis.settings")
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)

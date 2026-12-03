@@ -17,6 +17,7 @@ cp fullmoon/Domain/Thread.swift fullmoon/Domain/Message.swift "$scratch/"
 cp fullmoon/Domain/NoctisUserProfile.swift fullmoon/Domain/NoctisDeviceAuthenticator.swift "$scratch/"
 cp fullmoon/Domain/NoctisSyncDocument.swift fullmoon/Domain/NoctisSyncStore.swift "$scratch/"
 cp fullmoon/Domain/NoctisCloudTransport.swift fullmoon/Domain/NoctisCloudSync.swift "$scratch/"
+cp fullmoon/Domain/NoctisWebConsent.swift "$scratch/"
 cp fullmoon/Domain/NoctisPersistence.swift fullmoon/Domain/NoctisIdentitySession.swift "$scratch/"
 cp fullmoon/Views/Settings/NoctisContactPicker.swift fullmoon/Views/Settings/NoctisAppLock.swift "$scratch/"
 cp fullmoon/Views/Settings/NoctisPrivacyPolicyView.swift "$scratch/"
@@ -46,7 +47,7 @@ cd "$scratch"
     NoctisUserProfile.swift NoctisDeviceAuthenticator.swift \
     NoctisSyncDocument.swift NoctisSyncStore.swift \
     NoctisCloudTransport.swift NoctisCloudSync.swift \
-    NoctisPersistence.swift NoctisContactPicker.swift NoctisIdentitySession.swift \
+    NoctisPersistence.swift NoctisWebConsent.swift NoctisContactPicker.swift NoctisIdentitySession.swift \
     NoctisAppLock.swift NoctisPrivacyPolicyView.swift NoctisIdentitySettingsView.swift NoctisPrivacySettingsView.swift \
     -I "$scratch" -L "$scratch" -lNoctis -Xlinker -rpath -Xlinker "$scratch" \
     NoctisIdentityTests.swift -o "$scratch/tests"

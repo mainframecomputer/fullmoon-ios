@@ -34,6 +34,13 @@ struct ContentView: View {
                 .presentationDragIndicator(.hidden)
         }
         #endif
+        .sheet(item: Binding(
+            get: { chatViewModel.webConsent.pending },
+            set: { _ in }
+        )) { request in
+            NoctisWebConsentView(request: request, consent: chatViewModel.webConsent)
+                .noctisAppLock()
+        }
         .sheet(isPresented: $showSettings) { settingsSheet }
         #if !os(visionOS)
         .tint(appManager.appTintColor.getColor())
@@ -94,7 +101,7 @@ struct ContentView: View {
             .environment(appManager)
             .presentationDragIndicator(.hidden)
             .if(appManager.userInterfaceIdiom == .phone) { view in
-                view.presentationDetents([.medium, .large])
+                view.presentationDetents([.large])
             }
     }
 

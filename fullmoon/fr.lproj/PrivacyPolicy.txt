@@ -9,7 +9,7 @@ L’app conserve localement vos messages, les réponses et leur activité de gé
 Téléchargement et recherche
 Pour installer le modèle, votre appareil contacte Hugging Face et ses serveurs de distribution. Ces services reçoivent la demande de fichier et les informations de connexion, dont votre adresse IP. La conversation ordinaire utilise le modèle installé.
 
-Quand vous utilisez la recherche web, SearXNG transmet la requête aux moteurs de recherche. Les sites consultés reçoivent la demande de page et votre adresse IP. Évitez les informations personnelles dans les requêtes et les liens.
+Avant une recherche, Noctis affiche la requête proposée. Si vous acceptez, SearXNG la transmet aux moteurs de recherche et Noctis peut consulter les pages des résultats. L’app demande aussi votre accord avant de pouvoir consulter les liens HTTPS détectés dans votre message. Les moteurs reçoivent la requête et les sites consultés reçoivent l’adresse de page demandée ainsi que votre adresse IP. Évitez de transmettre des informations privées dans une requête ou un lien. Sur iPhone et iPad, les fournisseurs de recherche sont DuckDuckGo et Brave Search. Chaque nouvelle recherche demande votre accord.
 
 iCloud
 Si vous activez la synchronisation, les conversations sont copiées dans votre base iCloud privée avec CloudKit d’Apple. Si vous incluez le profil, tous ses champs enregistrés et les versions conservées après conflit sont synchronisés, y compris les champs exclus de la personnalisation. Vous pouvez désactiver la synchronisation et effacer la copie distante dans Confidentialité et iCloud. Désactiver la synchronisation laisse la copie existante dans iCloud.

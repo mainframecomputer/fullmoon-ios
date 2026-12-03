@@ -118,6 +118,7 @@ actor TestCloud: NoctisCloudTransport {
     @MainActor static func main() async throws {
         try await identityAndContacts()
         try await contextPipeline()
+        try await webConsent()
         await authentication()
         try await synchronization()
         try activityPersistence()
@@ -195,6 +196,31 @@ actor TestCloud: NoctisCloudTransport {
 
     }
 
+    @MainActor static func webConsent() async throws {
+        let consent = NoctisWebConsent()
+        try await consent.authorizeLinks(in: "Explain the tides.")
+        check(consent.pending == nil)
+        let linkTask = Task { try await consent.authorizeLinks(in: "Read https://example.com/private?q=1") }
+        while consent.pending == nil { await Task.yield() }
+        let link = consent.pending!
+        check(link.kind == .links && link.text == "https://example.com/private?q=1")
+        consent.resolve(link.id, allow: false)
+        do { try await linkTask.value; preconditionFailure("Denied URL was authorized") } catch is CancellationError {}
+
+        let search = Task { try await consent.request(.search, text: "Tides tomorrow") }
+        while consent.pending == nil { await Task.yield() }
+        consent.resolve(link.id, allow: true)
+        check(consent.pending?.text == "Tides tomorrow", "A stale approval cannot authorize another request")
+        consent.resolve(consent.pending!.id, allow: true)
+        try await search.value
+        let cancelled = Task { try await consent.request(.search, text: "Second query") }
+        while consent.pending == nil { await Task.yield() }
+        cancelled.cancel()
+        do { try await cancelled.value; preconditionFailure("Cancelled search was authorized") }
+        catch is CancellationError {}
+        check(consent.pending == nil)
+    }
+
     @MainActor static func testDefaults() -> UserDefaults {
         let name = "NoctisTests.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: name)!
@@ -270,7 +296,7 @@ actor TestCloud: NoctisCloudTransport {
         profile.personalizationEnabled = false
         try await session.prepare(service, for: thread, in: context, forceReset: false, history: loadHistory)
         check(historyReads == 2)
-        check(await service.history == history)
+        check(await service.history == [.init(role: .system, content: NoctisIdentitySession.contentPolicy)] + history)
         try await session.prepare(service, for: thread, in: context, forceReset: true, history: loadHistory)
         check(historyReads == 3, "An interrupted or regenerated turn must restore its history")
         try await session.prepare(service, for: UUID(), in: context, forceReset: false, history: loadHistory)

@@ -1,612 +1,539 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "chat.reasoning.title" : {
-      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+    "activity.collapsed" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reasoning"
+            "value" : "Collapsed"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Raisonnement"
+            "value" : "Replié"
           }
         }
       }
     },
-    "chat.reasoning.mode.auto" : {
-      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+    "activity.expanded" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auto"
+            "value" : "Expanded"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auto"
+            "value" : "Déplié"
           }
         }
       }
     },
-    "chat.reasoning.mode.fast" : {
-      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+    "activity.hide_details" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fast"
+            "value" : "Hide reasoning and tool activity."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rapide"
+            "value" : "Masquer la réflexion et les outils utilisés."
           }
         }
       }
     },
-    "chat.reasoning.mode.balanced" : {
-      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+    "activity.phase.completed" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Balanced"
+            "value" : "Activity completed"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Équilibré"
+            "value" : "Activité terminée"
           }
         }
       }
     },
-    "chat.reasoning.mode.deep" : {
-      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+    "activity.phase.failed" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deep"
+            "value" : "Response failed"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Approfondi"
+            "value" : "Réponse en échec"
           }
         }
       }
     },
-    "chat.reasoning.description.auto" : {
-      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+    "activity.phase.interrupted" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adapts the effort to the request."
+            "value" : "Response interrupted"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adapte l’effort à la demande."
+            "value" : "Réponse interrompue"
           }
         }
       }
     },
-    "chat.reasoning.description.fast.ios" : {
-      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+    "activity.phase.responding" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turns thinking off to prioritize speed."
+            "value" : "Writing the response"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Désactive la réflexion pour privilégier la rapidité."
+            "value" : "Rédaction de la réponse"
           }
         }
       }
     },
-    "chat.reasoning.description.balanced.ios" : {
-      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+    "activity.phase.thinking" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turns model thinking on."
+            "value" : "Noctis is thinking"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Active la réflexion du modèle."
+            "value" : "Noctis réfléchit"
           }
         }
       }
     },
-    "chat.reasoning.description.deep.ios" : {
-      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+    "activity.phase.tools" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turns thinking on with a larger budget."
+            "value" : "Using tools"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Active la réflexion avec un budget plus élevé."
+            "value" : "Utilisation des outils"
           }
         }
       }
     },
-    "chat.reasoning.description.fast.mac" : {
-      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+    "activity.progress.tool %@" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Low effort for straightforward requests."
+            "value" : "Using %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Effort faible pour les demandes simples."
+            "value" : "Utilisation de %@"
           }
         }
       }
     },
-    "chat.reasoning.description.balanced.mac" : {
-      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+    "activity.progress.web_open" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Medium effort for a more considered answer."
+            "value" : "Reading a page"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Effort moyen pour approfondir une réponse."
+            "value" : "Consultation d’une page"
           }
         }
       }
     },
-    "chat.reasoning.description.deep.mac" : {
-      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+    "activity.progress.web_search" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "High effort for complex requests."
+            "value" : "Searching the web"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Effort élevé pour les demandes complexes."
+            "value" : "Recherche sur le Web"
           }
         }
       }
     },
-    "model.fallback.apple_intelligence_disabled" : {
-      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+    "activity.reasoning.title" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Intelligence is not enabled on this device."
+            "value" : "Model reasoning"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Intelligence n’est pas activé sur cet appareil."
+            "value" : "Réflexion du modèle"
           }
         }
       }
     },
-    "model.fallback.device_ineligible" : {
-      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+    "activity.reasoning.truncated" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This device does not support the local Apple model."
+            "value" : "Only the beginning of this long reasoning was saved."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cet appareil n’est pas compatible avec le modèle Apple local."
+            "value" : "Seul le début de cette longue réflexion a été conservé."
           }
         }
       }
     },
-    "model.fallback.framework_unavailable" : {
-      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+    "activity.results.count %lld" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This version of the app does not support Foundation Models."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld result found"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld results found"
+                }
+              }
+            }
           }
         },
         "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cette version de l’application ne prend pas en charge Foundation Models."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld résultat trouvé"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld résultats trouvés"
+                }
+              }
+            }
           }
         }
       }
     },
-    "model.fallback.model_not_ready" : {
-      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+    "activity.show_details" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The local Apple model is not ready on this device yet."
+            "value" : "Show reasoning and tool activity."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le modèle Apple local n’est pas encore prêt sur cet appareil."
+            "value" : "Afficher la réflexion et les outils utilisés."
           }
         }
       }
     },
-    "model.fallback.requires_ios26" : {
-      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+    "activity.tool.completed" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The local Apple model requires iOS 26 or later."
+            "value" : "Completed"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le modèle Apple local nécessite iOS 26 ou une version ultérieure."
+            "value" : "Terminé"
           }
         }
       }
     },
-    "model.fallback.unknown" : {
-      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+    "activity.tool.failed" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The local Apple model is currently unavailable."
+            "value" : "Failed"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le modèle Apple local est actuellement indisponible."
+            "value" : "Échec"
           }
         }
       }
     },
-    "model.runtime.automatic.title" : {
-      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+    "activity.tool.interrupted" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Automatic selection"
+            "value" : "Interrupted"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sélection automatique"
+            "value" : "Interrompu"
           }
         }
       }
     },
-    "model.runtime.foundation_models.title" : {
-      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+    "activity.tool.list_files" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Foundation Models"
+            "value" : "List files"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Foundation Models"
+            "value" : "Liste des fichiers"
           }
         }
       }
     },
-    "model.runtime.label" : {
-      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+    "activity.tool.read_file" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local engine"
+            "value" : "Read a file"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moteur local"
+            "value" : "Lecture d’un fichier"
           }
         }
       }
     },
-    "model.runtime.macos.settings.description" : {
-      "comment" : "Description du modèle GPT local utilisé uniquement par la branche de test macOS.",
+    "activity.tool.running" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This test version runs gpt-oss-20b locally on your Mac and accepts text messages."
+            "value" : "In progress"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cette version de test exécute gpt-oss-20b localement sur votre Mac et accepte les messages texte."
+            "value" : "En cours"
           }
         }
       }
     },
-    "model.runtime.mlx.title" : {
-      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+    "activity.tool.search_code" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ternary Bonsai 2 (4B) · MLX"
+            "value" : "Search code"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ternary Bonsai 2 (4B) · MLX"
+            "value" : "Recherche dans le code"
           }
         }
       }
     },
-    "model.runtime.mlx_ios.title" : {
-      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+    "activity.tool.web_open" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ternary Bonsai 2 (4B) · MLX"
+            "value" : "Read a page"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ternary Bonsai 2 (4B) · MLX"
+            "value" : "Lecture d’une page"
           }
         }
       }
     },
-    "model.runtime.mlx_macos.title" : {
-      "comment" : "Nom du moteur local utilisé uniquement pour le test GPT sur macOS.",
+    "activity.tool.web_search" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "gpt-oss-20b · MLX"
+            "value" : "Web search"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "gpt-oss-20b · MLX"
+            "value" : "Recherche Web"
           }
         }
       }
     },
-    "model.runtime.settings.description" : {
-      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+    "activity.tools.count %lld" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This test version uses Ternary Bonsai 2 (4B) with MLX. Responses are generated on this device."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tool used"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tools used"
+                }
+              }
+            }
           }
         },
         "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cette version de test utilise Ternary Bonsai 2 (4B) avec MLX. Les réponses sont générées sur cet appareil."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld outil utilisé"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld outils utilisés"
+                }
+              }
+            }
           }
         }
       }
     },
-    "onboarding.ios.install.download.description" : {
-      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+    "activity.tools.more %lld" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preparing the model downloads Ternary Bonsai 2 (4B) if it is not cached. Use Wi-Fi and leave enough storage available."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld additional tool call"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld additional tool calls"
+                }
+              }
+            }
           }
         },
         "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La préparation télécharge Ternary Bonsai 2 (4B) s’il n’est pas en cache. Utilisez le Wi-Fi et prévoyez suffisamment d’espace libre."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld appel d’outil supplémentaire"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld appels d’outils supplémentaires"
+                }
+              }
+            }
           }
         }
       }
     },
-    "onboarding.ios.install.duration.description" : {
-      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep the app open while Noctis prepares the local engine. An MLX download may take several minutes."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gardez l’application ouverte pendant la préparation du moteur local. Un téléchargement MLX peut prendre plusieurs minutes."
-          }
-        }
-      }
-    },
-    "onboarding.ios.install.model.description" : {
-      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noctis uses Ternary Bonsai 2 (4B) with MLX, running directly on your device."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noctis utilise Ternary Bonsai 2 (4B) avec MLX, exécuté directement sur votre appareil."
-          }
-        }
-      }
-    },
-    "onboarding.ios.install.offline.description" : {
-      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Once the local engine is ready, responses can be generated offline."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une fois le moteur local prêt, les réponses peuvent être générées hors ligne."
-          }
-        }
-      }
-    },
-    "onboarding.ios.install.retry.description" : {
-      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Check the error message, your connection and available storage, then try again."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Consultez le message d’erreur, vérifiez votre connexion et l’espace disponible, puis réessayez."
-          }
-        }
-      }
-    },
-    "onboarding.ios.local_model.description" : {
-      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noctis runs Ternary Bonsai 2 (4B) locally with MLX. Responses are generated on your device."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noctis exécute Ternary Bonsai 2 (4B) localement avec MLX. Les réponses sont générées sur votre appareil."
-          }
-        }
-      }
-    },
-    "onboarding.macos.install.download.description" : {
-      "comment" : "Préparation du modèle GPT local sur macOS ; la taille concerne les poids téléchargés.",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "If the model is not cached, preparation downloads about 12.1 GB of weights. Allow enough free storage and keep the app open."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si le modèle n’est pas en cache, la préparation télécharge environ 12,1 Go de poids. Prévoyez suffisamment d’espace libre et gardez l’application ouverte."
-          }
-        }
-      }
-    },
-    "onboarding.macos.install.model.description" : {
-      "comment" : "Capacité du modèle GPT chargé uniquement pour le test macOS.",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noctis uses gpt-oss-20b with MLX to generate text responses directly on your Mac."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noctis utilise gpt-oss-20b avec MLX pour générer des réponses texte directement sur votre Mac."
-          }
-        }
-      }
-    },
-    "onboarding.macos.local_model.description" : {
-      "comment" : "Présentation du modèle GPT local uniquement dans l’accueil macOS.",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noctis runs gpt-oss-20b locally on your Mac for text conversations."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noctis exécute gpt-oss-20b localement sur votre Mac pour les conversations texte."
-          }
-        }
-      }
+    "answer" : {
+
     },
     "app.command.show_main_window" : {
       "comment" : "Texte de l’interface Noctis.",
@@ -814,6 +741,7 @@
     },
     "appearance.control.size" : {
       "comment" : "Texte de l’interface Noctis.",
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -831,6 +759,7 @@
     },
     "appearance.control.spacing" : {
       "comment" : "Texte de l’interface Noctis.",
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2259,6 +2188,7 @@
     },
     "appearance.thinking_indicator.dots %lld" : {
       "comment" : "Texte de l’interface Noctis.",
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2580,8 +2510,26 @@
         }
       }
     },
+    "appearance.toggle.thinking_animation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Animate thinking indicator"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Animer l’indicateur de réflexion"
+          }
+        }
+      }
+    },
     "appearance.toggle.thinking_indicator" : {
       "comment" : "Texte de l’interface Noctis.",
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2631,7 +2579,9 @@
         }
       }
     },
-    "Charger le modèle" : {},
+    "Charger le modèle" : {
+
+    },
     "chat_settings.button.delete_all" : {
       "comment" : "Texte de l’interface Noctis.",
       "localizations" : {
@@ -2934,6 +2884,222 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Arrêter la réponse"
+          }
+        }
+      }
+    },
+    "chat.reasoning.description.auto" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adapts the effort to the request."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adapte l’effort à la demande."
+          }
+        }
+      }
+    },
+    "chat.reasoning.description.balanced.ios" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turns model thinking on."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active la réflexion du modèle."
+          }
+        }
+      }
+    },
+    "chat.reasoning.description.balanced.mac" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medium effort for a more considered answer."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effort moyen pour approfondir une réponse."
+          }
+        }
+      }
+    },
+    "chat.reasoning.description.deep.ios" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turns thinking on with a larger budget."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active la réflexion avec un budget plus élevé."
+          }
+        }
+      }
+    },
+    "chat.reasoning.description.deep.mac" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "High effort for complex requests."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effort élevé pour les demandes complexes."
+          }
+        }
+      }
+    },
+    "chat.reasoning.description.fast.ios" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turns thinking off to prioritize speed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactive la réflexion pour privilégier la rapidité."
+          }
+        }
+      }
+    },
+    "chat.reasoning.description.fast.mac" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Low effort for straightforward requests."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effort faible pour les demandes simples."
+          }
+        }
+      }
+    },
+    "chat.reasoning.mode.auto" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto"
+          }
+        }
+      }
+    },
+    "chat.reasoning.mode.balanced" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balanced"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Équilibré"
+          }
+        }
+      }
+    },
+    "chat.reasoning.mode.deep" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deep"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Approfondi"
+          }
+        }
+      }
+    },
+    "chat.reasoning.mode.fast" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fast"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rapide"
+          }
+        }
+      }
+    },
+    "chat.reasoning.title" : {
+      "comment" : "Choix du raisonnement Noctis dans la zone de saisie.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reasoning"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raisonnement"
           }
         }
       }
@@ -3822,6 +3988,9 @@
         }
       }
     },
+    "comment" : {
+
+    },
     "common.button.cancel" : {
       "comment" : "Texte de l’interface Noctis.",
       "localizations" : {
@@ -4111,21 +4280,8 @@
         }
       }
     },
-    "credits.chat_ui.title" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chat interface"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Interface de discussion"
-          }
-        }
-      }
+    "copied" : {
+
     },
     "credits.chat_ui.license" : {
       "localizations" : {
@@ -4139,6 +4295,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Licence MIT"
+          }
+        }
+      }
+    },
+    "credits.chat_ui.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chat interface"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interface de discussion"
           }
         }
       }
@@ -4160,9 +4332,18 @@
         }
       }
     },
-    "English" : {},
-    "État" : {},
-    "Français" : {},
+    "English" : {
+
+    },
+    "État" : {
+
+    },
+    "Français" : {
+
+    },
+    "handedOff" : {
+
+    },
     "identity.allow.information" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4639,7 +4820,6 @@
         }
       }
     },
-    "Le modèle est défini par Noctis et ne peut pas être changé ici." : {},
     "message.accessibility.default %@ %@" : {
       "comment" : "Paramètres : auteur, contenu.",
       "localizations" : {
@@ -4980,8 +5160,251 @@
         }
       }
     },
-    "Modèle IA" : {},
-    "Moteur" : {},
+    "model.fallback.apple_intelligence_disabled" : {
+      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence is not enabled on this device."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence n’est pas activé sur cet appareil."
+          }
+        }
+      }
+    },
+    "model.fallback.device_ineligible" : {
+      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This device does not support the local Apple model."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil n’est pas compatible avec le modèle Apple local."
+          }
+        }
+      }
+    },
+    "model.fallback.framework_unavailable" : {
+      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This version of the app does not support Foundation Models."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette version de l’application ne prend pas en charge Foundation Models."
+          }
+        }
+      }
+    },
+    "model.fallback.model_not_ready" : {
+      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The local Apple model is not ready on this device yet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le modèle Apple local n’est pas encore prêt sur cet appareil."
+          }
+        }
+      }
+    },
+    "model.fallback.requires_ios26" : {
+      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The local Apple model requires iOS 26 or later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le modèle Apple local nécessite iOS 26 ou une version ultérieure."
+          }
+        }
+      }
+    },
+    "model.fallback.unknown" : {
+      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The local Apple model is currently unavailable."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le modèle Apple local est actuellement indisponible."
+          }
+        }
+      }
+    },
+    "model.runtime.automatic.title" : {
+      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic selection"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sélection automatique"
+          }
+        }
+      }
+    },
+    "model.runtime.foundation_models.title" : {
+      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Foundation Models"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Foundation Models"
+          }
+        }
+      }
+    },
+    "model.runtime.label" : {
+      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local engine"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moteur local"
+          }
+        }
+      }
+    },
+    "model.runtime.macos.settings.description" : {
+      "comment" : "Description du modèle GPT local utilisé uniquement par la branche de test macOS.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This test version runs gpt-oss-20b locally on your Mac and accepts text messages."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette version de test exécute gpt-oss-20b localement sur votre Mac et accepte les messages texte."
+          }
+        }
+      }
+    },
+    "model.runtime.mlx_ios.title" : {
+      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ternary Bonsai 2 (4B) · MLX"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ternary Bonsai 2 (4B) · MLX"
+          }
+        }
+      }
+    },
+    "model.runtime.mlx_macos.title" : {
+      "comment" : "Nom du moteur local utilisé uniquement pour le test GPT sur macOS.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gpt-oss-20b · MLX"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gpt-oss-20b · MLX"
+          }
+        }
+      }
+    },
+    "model.runtime.mlx.title" : {
+      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ternary Bonsai 2 (4B) · MLX"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ternary Bonsai 2 (4B) · MLX"
+          }
+        }
+      }
+    },
+    "model.runtime.settings.description" : {
+      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This test version uses Ternary Bonsai 2 (4B) with MLX. Responses are generated on this device."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette version de test utilise Ternary Bonsai 2 (4B) avec MLX. Les réponses sont générées sur cet appareil."
+          }
+        }
+      }
+    },
+    "Modèle IA" : {
+
+    },
+    "OK" : {
+
+    },
     "onboarding.appearance.button.discover" : {
       "comment" : "Texte de l’interface Noctis.",
       "localizations" : {
@@ -5039,13 +5462,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prepare Noctis"
+            "value" : "Download if needed and prepare"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Préparer Noctis"
+            "value" : "Télécharger si nécessaire et préparer"
           }
         }
       }
@@ -5339,6 +5762,108 @@
         }
       }
     },
+    "onboarding.ios.install.download.description" : {
+      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If needed, download Ternary Bonsai 2 (4B) from Hugging Face, about 1.9 GB. Use Wi-Fi and keep extra storage free for installation."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si nécessaire, téléchargez Ternary Bonsai 2 (4B) depuis Hugging Face, environ 1,9 Go. Privilégiez le Wi-Fi et prévoyez de l’espace supplémentaire pour l’installation."
+          }
+        }
+      }
+    },
+    "onboarding.ios.install.duration.description" : {
+      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the app open while Noctis prepares the local engine. An MLX download may take several minutes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gardez l’application ouverte pendant la préparation du moteur local. Un téléchargement MLX peut prendre plusieurs minutes."
+          }
+        }
+      }
+    },
+    "onboarding.ios.install.model.description" : {
+      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noctis uses Ternary Bonsai 2 (4B) with MLX, running directly on your device."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noctis utilise Ternary Bonsai 2 (4B) avec MLX, exécuté directement sur votre appareil."
+          }
+        }
+      }
+    },
+    "onboarding.ios.install.offline.description" : {
+      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Once the local engine is ready, responses can be generated offline."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une fois le moteur local prêt, les réponses peuvent être générées hors ligne."
+          }
+        }
+      }
+    },
+    "onboarding.ios.install.retry.description" : {
+      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the error message, your connection and available storage, then try again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consultez le message d’erreur, vérifiez votre connexion et l’espace disponible, puis réessayez."
+          }
+        }
+      }
+    },
+    "onboarding.ios.local_model.description" : {
+      "comment" : "Texte de la sélection locale du moteur Noctis sur iOS.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noctis runs Ternary Bonsai 2 (4B) locally with MLX. Responses are generated on your device."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noctis exécute Ternary Bonsai 2 (4B) localement avec MLX. Les réponses sont générées sur votre appareil."
+          }
+        }
+      }
+    },
     "onboarding.local_model.description" : {
       "comment" : "Texte de l’interface Noctis.",
       "localizations" : {
@@ -5373,19 +5898,70 @@
         }
       }
     },
+    "onboarding.macos.install.download.description" : {
+      "comment" : "Préparation du modèle GPT local sur macOS ; la taille concerne les poids téléchargés.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If the model is not cached, preparation downloads about 12.1 GB of weights. Allow enough free storage and keep the app open."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si le modèle n’est pas en cache, la préparation télécharge environ 12,1 Go de poids. Prévoyez suffisamment d’espace libre et gardez l’application ouverte."
+          }
+        }
+      }
+    },
+    "onboarding.macos.install.model.description" : {
+      "comment" : "Capacité du modèle GPT chargé uniquement pour le test macOS.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noctis uses gpt-oss-20b with MLX to generate text responses directly on your Mac."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noctis utilise gpt-oss-20b avec MLX pour générer des réponses texte directement sur votre Mac."
+          }
+        }
+      }
+    },
+    "onboarding.macos.local_model.description" : {
+      "comment" : "Présentation du modèle GPT local uniquement dans l’accueil macOS.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noctis runs gpt-oss-20b locally on your Mac for text conversations."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noctis exécute gpt-oss-20b localement sur votre Mac pour les conversations texte."
+          }
+        }
+      }
+    },
     "onboarding.privacy.description" : {
       "comment" : "Texte de l’interface Noctis.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your conversations are stored on your device. Web searches send queries to search engines."
+            "value" : "The AI runs on your device and may make mistakes. Web searches require your permission. You can enable private iCloud sync in Settings."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vos conversations sont stockées sur votre appareil. Les recherches Web transmettent des requêtes aux moteurs de recherche."
+            "value" : "L’IA fonctionne sur votre appareil et peut se tromper. Chaque recherche Web demande votre accord. Vous pouvez activer la synchronisation iCloud privée dans les réglages."
           }
         }
       }
@@ -5441,6 +6017,9 @@
         }
       }
     },
+    "opened" : {
+
+    },
     "privacy.title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5458,7 +6037,253 @@
         }
       }
     },
-    "Réessayer" : {},
+    "question" : {
+
+    },
+    "Réessayer" : {
+
+    },
+    "review.policy.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy policy"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politique de confidentialité"
+          }
+        }
+      }
+    },
+    "review.policy.unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contact the developer for a copy of the privacy policy."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contactez le développeur pour obtenir la politique de confidentialité."
+          }
+        }
+      }
+    },
+    "review.report.compose" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prepare email"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préparer l’e-mail"
+          }
+        }
+      }
+    },
+    "review.report.detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Describe the problem in an email to the developer. You can edit the draft before sending it."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Décrivez le problème dans un e-mail au développeur. Vous pourrez modifier le brouillon avant son envoi."
+          }
+        }
+      }
+    },
+    "review.report.include" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include an excerpt of this reply"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Joindre un extrait de cette réponse"
+          }
+        }
+      }
+    },
+    "review.report.mail_unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy the address below to send your report from your email service."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiez l’adresse ci-dessous pour envoyer votre signalement depuis votre messagerie."
+          }
+        }
+      }
+    },
+    "review.report.subject" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noctis Chat — Reply report"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noctis Chat — Signalement de réponse"
+          }
+        }
+      }
+    },
+    "review.report.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report this reply"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signaler cette réponse"
+          }
+        }
+      }
+    },
+    "review.support.contact" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contact the developer"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contacter le développeur"
+          }
+        }
+      }
+    },
+    "review.web.allow" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow this time"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser cette fois"
+          }
+        }
+      }
+    },
+    "review.web.links.detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noctis can visit these addresses for this reply. Sites it visits will receive the requested URL and your IP address. Cancel to stop this reply."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noctis pourra consulter ces adresses pour cette réponse. Les sites visités recevront l’URL demandée et votre adresse IP. Annuler interrompt cette réponse."
+          }
+        }
+      }
+    },
+    "review.web.search.detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search engines will receive the query shown above. Noctis may also visit pages returned by those engines. These services can see your IP address."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les moteurs de recherche recevront la requête ci-dessus. Noctis pourra aussi consulter les pages trouvées. Ces services peuvent voir votre adresse IP."
+          }
+        }
+      }
+    },
+    "review.web.search.ios_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DuckDuckGo and Brave Search may receive the query shown above. Noctis may also visit pages returned by those engines. These services can see your IP address."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DuckDuckGo et Brave Search pourront recevoir la requête ci-dessus. Noctis pourra aussi consulter les pages trouvées. Ces services peuvent voir votre adresse IP."
+          }
+        }
+      }
+    },
+    "review.web.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow web access?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser l’accès au Web ?"
+          }
+        }
+      }
+    },
+    "saved" : {
+
+    },
     "security.authentication.failed" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5680,57 +6505,6 @@
         }
       }
     },
-    "review.policy.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Privacy policy"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Politique de confidentialité"
-          }
-        }
-      }
-    },
-    "review.policy.unavailable" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contact the developer for a copy of the privacy policy."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contactez le développeur pour obtenir la politique de confidentialité."
-          }
-        }
-      }
-    },
-    "review.support.contact" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contact the developer"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contacter le développeur"
-          }
-        }
-      }
-    },
     "settings.navigation.title" : {
       "comment" : "Texte de l’interface Noctis.",
       "localizations" : {
@@ -5833,6 +6607,15 @@
         }
       }
     },
+    "unavailable" : {
+
+    },
+    "vote.down" : {
+
+    },
+    "vote.up" : {
+
+    },
     "web_search.error.invalid_query" : {
       "comment" : "Texte de l’interface Noctis.",
       "localizations" : {
@@ -5880,554 +6663,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La recherche Web a échoué."
-          }
-        }
-      }
-    },
-    "activity.expanded" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Expanded"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Déplié"
-          }
-        }
-      }
-    },
-    "activity.collapsed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Collapsed"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Replié"
-          }
-        }
-      }
-    },
-    "activity.hide_details" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hide reasoning and tool activity."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Masquer la réflexion et les outils utilisés."
-          }
-        }
-      }
-    },
-    "activity.show_details" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show reasoning and tool activity."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Afficher la réflexion et les outils utilisés."
-          }
-        }
-      }
-    },
-    "activity.reasoning.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Model reasoning"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Réflexion du modèle"
-          }
-        }
-      }
-    },
-    "activity.reasoning.truncated" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Only the beginning of this long reasoning was saved."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seul le début de cette longue réflexion a été conservé."
-          }
-        }
-      }
-    },
-    "activity.phase.thinking" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noctis is thinking"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noctis réfléchit"
-          }
-        }
-      }
-    },
-    "activity.phase.tools" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Using tools"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Utilisation des outils"
-          }
-        }
-      }
-    },
-    "activity.phase.responding" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Writing the response"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rédaction de la réponse"
-          }
-        }
-      }
-    },
-    "activity.phase.completed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Activity completed"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Activité terminée"
-          }
-        }
-      }
-    },
-    "activity.phase.interrupted" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Response interrupted"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Réponse interrompue"
-          }
-        }
-      }
-    },
-    "activity.phase.failed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Response failed"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Réponse en échec"
-          }
-        }
-      }
-    },
-    "activity.tool.web_search" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Web search"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recherche Web"
-          }
-        }
-      }
-    },
-    "activity.tool.web_open" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Read a page"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lecture d’une page"
-          }
-        }
-      }
-    },
-    "activity.tool.list_files" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "List files"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Liste des fichiers"
-          }
-        }
-      }
-    },
-    "activity.tool.read_file" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Read a file"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lecture d’un fichier"
-          }
-        }
-      }
-    },
-    "activity.tool.search_code" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search code"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recherche dans le code"
-          }
-        }
-      }
-    },
-    "activity.progress.web_search" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Searching the web"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recherche sur le Web"
-          }
-        }
-      }
-    },
-    "activity.progress.web_open" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reading a page"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Consultation d’une page"
-          }
-        }
-      }
-    },
-    "activity.progress.tool %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Using %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Utilisation de %@"
-          }
-        }
-      }
-    },
-    "activity.tool.running" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In progress"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "En cours"
-          }
-        }
-      }
-    },
-    "activity.tool.completed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Completed"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Terminé"
-          }
-        }
-      }
-    },
-    "activity.tool.failed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Failed"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Échec"
-          }
-        }
-      }
-    },
-    "activity.tool.interrupted" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Interrupted"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Interrompu"
-          }
-        }
-      }
-    },
-    "activity.tools.count %lld" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld tool used"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld tools used"
-                }
-              }
-            }
-          }
-        },
-        "fr" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld outil utilisé"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld outils utilisés"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "activity.results.count %lld" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld result found"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld results found"
-                }
-              }
-            }
-          }
-        },
-        "fr" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld résultat trouvé"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld résultats trouvés"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "activity.tools.more %lld" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld additional tool call"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld additional tool calls"
-                }
-              }
-            }
-          }
-        },
-        "fr" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld appel d’outil supplémentaire"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld appels d’outils supplémentaires"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "appearance.toggle.thinking_animation" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Animate thinking indicator"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Animer l’indicateur de réflexion"
           }
         }
       }

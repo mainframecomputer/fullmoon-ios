@@ -9,7 +9,7 @@ The app stores messages, replies and generation activity locally. The profile is
 Downloads and web search
 To install the model, your device contacts Hugging Face and its distribution servers. They receive the file request and connection information, including your IP address. Ordinary conversations use the installed model.
 
-When you use web search, SearXNG sends the query to search providers. Websites receive the requested page and your IP address. Avoid personal information in search queries and links.
+Before a search, Noctis shows the proposed query. If you approve, SearXNG sends it to search engines and Noctis may read pages from the results. The app also asks permission before it can visit HTTPS links detected in your message. Engines receive the query. Sites visited receive the requested page address and your IP address. Avoid sharing private information in queries or links. On iPhone and iPad the search providers are DuckDuckGo and Brave Search. Each new search requires approval.
 
 iCloud
 If you turn on sync, conversations are copied to your private iCloud database using Apple CloudKit. If you include your profile, all saved fields and preserved conflict versions are synced, including fields excluded from personalization. You can turn off sync and erase the remote copy in Privacy and iCloud. Turning sync off leaves the existing copy in iCloud.

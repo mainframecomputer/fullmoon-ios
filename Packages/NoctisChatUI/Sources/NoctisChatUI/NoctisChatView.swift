@@ -146,10 +146,8 @@ public struct NoctisChatView<Transcript: View, Status: View, ComposerAccessory: 
         VStack(spacing: 0) {
             NoctisChatHeader(
                 title: title,
-                modelName: modelName,
                 onSidebar: toggleSidebar,
-                onNewConversation: newConversation,
-                onSettings: openSettings
+                onNewConversation: newConversation
             )
             if isEmpty {
                 NoctisEmptyConversation()
@@ -186,7 +184,7 @@ public struct NoctisChatView<Transcript: View, Status: View, ComposerAccessory: 
             selectedID: selectedConversationID,
             onSelect: selectConversation,
             onDelete: onDeleteConversation,
-            onClose: horizontalSizeClass == .regular ? nil : { showsDrawer = false }
+            onSettings: openSettings
         )
     }
 
@@ -219,6 +217,7 @@ public struct NoctisChatView<Transcript: View, Status: View, ComposerAccessory: 
 
     private func openSettings() {
         composerFocused = false
+        showsDrawer = false
         onSettings()
     }
 }

@@ -145,13 +145,15 @@ La dépendance distante du projet suffit pour obtenir le moteur Noctis. Le check
 sert aux scripts SearXNG décrits ci-dessous. Préparer ces runtimes s’ils ne le sont pas déjà,
 puis compiler l’application depuis Xcode sur l’appareil souhaité.
 
-Sur iOS, Fullmoon crée `IOSModelService(preference: .mlx)` avec le service Web embarqué.
-Il conserve le modèle Bonsai et applique le profil choisi pour chaque demande. Sur macOS, Fullmoon crée
+Sur iOS, Noctis Chat utilise directement `MLXModelService` avec le modèle Bonsai défini par
+`IOSModelConfiguration.mlxModelID`. La session MLX applique les consignes de contenu,
+les champs de profil autorisés et le niveau de réflexion sélectionné. SearXNG attend l’accord
+de l’utilisateur avant de transmettre une requête à DuckDuckGo ou Brave Search. Sur macOS, Fullmoon crée
 `MLXModelService` avec SearXNG embarqué et le modèle GPT fixé par la branche Noctis.
 L’essai ne sélectionne pas automatiquement
 Foundation Models : une erreur de chargement ou de génération reste visible.
 
-Au premier lancement, choisir « Préparer Noctis ». Si l’accueil a déjà été validé,
+Au premier lancement, choisir « Télécharger si nécessaire et préparer ». Si l’accueil a déjà été validé,
 ouvrir les réglages et charger le modèle. Vérifier **gpt-oss-20b · MLX** dans
 « Modèle IA » sur Mac, puis attendre l’état **Prêt**. Sur iPhone, le titre reste
 **Ternary Bonsai 2 (4B) · MLX**.

@@ -8,7 +8,7 @@ struct NoctisConversationList: View {
     let selectedID: UUID?
     let onSelect: (UUID) -> Void
     let onDelete: (UUID) -> Void
-    let onClose: (() -> Void)?
+    let onSettings: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -16,14 +16,12 @@ struct NoctisConversationList: View {
                 Text("Noctis")
                     .font(.title2.weight(.semibold))
                 Spacer()
-                if let onClose {
-                    NoctisToolbarButton(
-                        symbol: "xmark",
-                        label: NoctisStrings.text("history.close"),
-                        action: onClose
-                    )
-                    .accessibilityIdentifier("noctis.sidebar.close")
-                }
+                NoctisToolbarButton(
+                    symbol: "gearshape",
+                    label: NoctisStrings.text("settings.open"),
+                    action: onSettings
+                )
+                .accessibilityIdentifier("noctis.settings")
             }
                 .padding(.horizontal, 16)
                 .padding(.top, 8)

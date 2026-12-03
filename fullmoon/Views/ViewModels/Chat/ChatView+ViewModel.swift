@@ -54,7 +54,11 @@ extension ChatView {
         private let identitySession = NoctisIdentitySession()
         var needsNewSession = false
 
+        let webConsent: NoctisWebConsent
+
         init(defaults: UserDefaults = .standard, makeService: (@MainActor () throws -> any AIModelService)? = nil) {
+            let consent = NoctisWebConsent()
+            self.webConsent = consent
             self.defaults = defaults
             generationModelID = makeService == nil ? NoctisConfiguration.modelID : nil
             reasoningEffort = NoctisReasoningPreference.load(from: defaults)
@@ -63,9 +67,11 @@ extension ChatView {
                 guard let search = try EmbeddedSearXNGService.bundled() else {
                     throw EmbeddedSearXNGError.runtimeUnavailable
                 }
-                return MLXModelService(webSearchService: search)
+                return MLXModelService(webSearchService: ConsentedWebSearch(provider: search, consent: consent))
                 #elseif os(iOS)
-                return IOSModelService(preference: .mlx, webSearchService: IOSWebSearchService.shared)
+                let search = ConsentedWebSearch(provider: IOSWebSearchService.shared, consent: consent)
+                // The MLX session retains app safety instructions and optional profile context on every turn.
+                return MLXModelService(webSearchService: search, modelID: IOSModelConfiguration.mlxModelID)
                 #else
                 return MLXModelService()
                 #endif
@@ -181,6 +187,7 @@ extension ChatView {
                 do {
                     try Task.checkCancellation()
                     guard let service = noctisService else { return }
+                    try await webConsent.authorizeLinks(in: request.prompt)
                     let forceReset = needsNewSession
                     needsNewSession = false
                     try await identitySession.prepare(service, for: threadID, in: context,

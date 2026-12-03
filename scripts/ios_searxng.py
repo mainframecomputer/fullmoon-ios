@@ -14,7 +14,9 @@ def initialize(cache_directory):
     os.environ["XDG_CACHE_HOME"] = str(root)
     os.environ["XDG_CONFIG_HOME"] = str(root)
     settings = root / "settings.yml"
-    settings.write_text("""use_default_settings: true
+    settings.write_text("""use_default_settings:
+  engines:
+    keep_only: [duckduckgo, brave]
 general:
   debug: false
   enable_metrics: false
@@ -25,6 +27,7 @@ server:
   image_proxy: false
 search:
   formats: [json]
+  safe_search: 2
 outgoing:
   request_timeout: 5.0
   max_request_timeout: 10.0

@@ -88,7 +88,7 @@ struct MessageView: View {
                             tint: appManager.appTintColor.getColor()
                         )
                     }
-                    .clipShape(RoundedRectangle(cornerRadius: DesignTokens.cornerRadius, style: .continuous))
+                    // Keep glyphs intact at the edges; the background already supplies rounded corners.
                     .contentShape(RoundedRectangle(cornerRadius: DesignTokens.cornerRadius, style: .continuous))
                     .contextMenu {
                         MessageContextMenu(
@@ -318,7 +318,11 @@ private extension MessageView {
 private struct MessageMarkdown: View, Equatable {
     let source: String
 
-    var body: some View { Markdown(source) }
+    var body: some View {
+        Markdown(source)
+            .markdownImageProvider(.asset)
+            .markdownInlineImageProvider(.asset)
+    }
 }
 
 private struct AnimatedMessageText: View {
