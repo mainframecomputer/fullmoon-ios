@@ -1,0 +1,24 @@
+Noctis Chat · Politique de confidentialité
+2 décembre 2026
+
+Sébastien Daguin développe Noctis Chat. Vous pouvez discuter sans créer de compte. Le modèle génère ses réponses sur votre appareil. Noctis Chat n’intègre ni publicité ni outil de suivi publicitaire.
+
+Conversations et profil
+L’app conserve localement vos messages, les réponses et leur activité de génération. Le profil est facultatif. Dans les réglages d’identité, vous choisissez les champs que le modèle peut utiliser. Si vous importez une fiche de contact, seuls les champs que vous confirmez sont copiés.
+
+Téléchargement et recherche
+Pour installer le modèle, votre appareil contacte Hugging Face et ses serveurs de distribution. Ces services reçoivent la demande de fichier et les informations de connexion, dont votre adresse IP. La conversation ordinaire utilise le modèle installé.
+
+Quand vous utilisez la recherche web, SearXNG transmet la requête aux moteurs de recherche. Les sites consultés reçoivent la demande de page et votre adresse IP. Évitez les informations personnelles dans les requêtes et les liens.
+
+iCloud
+Si vous activez la synchronisation, les conversations sont copiées dans votre base iCloud privée avec CloudKit d’Apple. Si vous incluez le profil, tous ses champs enregistrés et les versions conservées après conflit sont synchronisés, y compris les champs exclus de la personnalisation. Vous pouvez désactiver la synchronisation et effacer la copie distante dans Confidentialité et iCloud. Désactiver la synchronisation laisse la copie existante dans iCloud.
+
+Conservation et suppression
+Les conversations et le profil restent enregistrés jusqu’à leur suppression. Supprimez vos discussions dans les réglages de conversations et effacez votre profil dans Identité. Pour supprimer aussi les données synchronisées, utilisez la commande d’effacement iCloud. Une réactivation peut renvoyer les données locales. Les fournisseurs externes appliquent leurs propres politiques de conservation aux requêtes qu’ils reçoivent.
+
+Signalements et confidentialité
+Vos votes sont conservés sur l’appareil. Le formulaire ne transmet un signalement à l’assistance Noctis via Google Firebase (Cloud Firestore) que lorsque vous choisissez Envoyer. Il comprend une référence aléatoire, le motif, votre commentaire éventuel, la langue et les métadonnées de génération disponibles (version, build, modèle et noms des outils). Joindre des extraits de la question et de la réponse est facultatif. Relisez-les et retirez les informations sensibles avant l’envoi. Les rapports servent à l’examen humain et à l’amélioration de l’app. Pour demander l’accès ou l’effacement, écrivez à sebdgn@sebastiendaguin.com avec la référence. L’échéance prévue est de 90 jours, suivie du traitement de suppression du service.
+
+Statistiques et diagnostics
+Dans Confidentialité et iCloud, trois choix facultatifs permettent d’autoriser séparément Google Firebase à traiter des données d’utilisation (Analytics), de plantage (Crashlytics) et, sur iOS, de durée d’envoi des rapports (Performance). Les SDK peuvent traiter des identifiants d’installation et des informations techniques sur l’appareil. Les textes des signalements sont réservés au traitement par l’assistance. Vous pouvez retirer chaque autorisation dans les réglages. Le choix relatif aux plantages prend effet au prochain lancement. Les services peuvent utiliser l’adresse IP pour estimer le pays et traiter des métriques techniques. Pour protéger Firestore, App Check valide l’origine des requêtes.

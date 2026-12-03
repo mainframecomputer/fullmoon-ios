@@ -10,6 +10,7 @@ import MarkdownUI
 import SwiftUI
 
 struct MessageView: View {
+    @Environment(\.noctisDiagnostics) private var diagnostics
     @Environment(AppManager.self) private var appManager
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric(relativeTo: .body) private var textScale = 1.0
@@ -296,6 +297,7 @@ private extension MessageView {
         return Button {
             do {
                 try message.toggleFeedback(positive: positive)
+                if !selected { diagnostics?.event(positive ? .positive : .negative) }
                 appManager.playHaptic()
                 if !positive && !selected { showingReport = true }
             } catch {

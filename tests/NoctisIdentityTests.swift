@@ -121,14 +121,14 @@ actor TestCloud: NoctisCloudTransport {
         await authentication()
         try await synchronization()
         try activityPersistence()
-        try feedback()
+        try await feedback()
         try await profileAndRemoteReset()
         try migration(path: CommandLine.arguments[1], includesProfile: true)
         try migration(path: CommandLine.arguments[2], includesProfile: false)
         print("Identity, context, lock, sync, response activity, conflict, deletion, retry and migration tests passed")
     }
 
-    @MainActor static func feedback() throws {
+    @MainActor static func feedback() async throws {
         let store = try NoctisPersistence.makeContainer(inMemory: true)
         let context = ModelContext(store)
         let reply = Message(role: .assistant, content: "Synthetic answer")
@@ -143,24 +143,56 @@ actor TestCloud: NoctisCloudTransport {
         check(reply.positiveFeedback == nil)
 
         var draft = FeedbackDraft()
-        check(draft.body(technicalDetails: []) == nil)
+        let metadata = FeedbackMetadata(locale: "fr")
+        check(draft.report(metadata: metadata) == nil)
         draft.reason = .incorrect
         draft.question = "Private synthetic question"
-        check(!draft.body(technicalDetails: [])!.contains(draft.question))
-        let reference = draft.reference
+        check(draft.report(metadata: metadata)?.userPrompt == nil)
         draft.setSharing(true, question: "Synthetic question", answer: reply.content)
-        draft.answer = "Edited excerpt & + # ?"
-        var body = draft.body(technicalDetails: [])!
-        check(body.contains(draft.question) && body.contains(draft.answer) && !body.contains(reply.content))
-        let url = NoctisSupport.mailURL(subject: "Test", body: body)!
-        check(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.last?.value == body)
+        draft.answer = "Edited excerpt"
+        let edited = draft.report(metadata: metadata)!
+        check(edited.userPrompt == draft.question && edited.assistantResponse == "Edited excerpt")
         draft.setSharing(false, question: nil, answer: "")
         draft.comment = String(repeating: "x", count: FeedbackDraft.commentLimit + 1)
-        body = draft.body(technicalDetails: [])!
-        check(draft.question.isEmpty && draft.answer.isEmpty)
-        check(!body.contains("Synthetic question") && !body.contains("Edited excerpt"))
-        check(!body.contains(draft.comment) && draft.reference == reference)
+        let report = draft.report(metadata: metadata)!
+        check(report.id == edited.id && !report.includesConversationContent)
+        check(report.userPrompt == nil && report.assistantResponse == nil && report.comment?.count == 1000)
         check(FeedbackReason.allCases.count == 12)
+
+        let submission = FeedbackSubmission()
+        let repository = TestReports()
+        check(submission.state == .idle)
+        submission.begin()
+        await submission.submit(report, using: repository)
+        check(submission.state == .failure)
+        await repository.goOnline()
+        async let first: Void = submission.submit(report, using: repository)
+        async let second: Void = submission.submit(report, using: repository)
+        _ = await (first, second)
+        check(submission.state == .success(report.id, .created))
+        check(await repository.accepted == [report])
+        let cancelled = FeedbackSubmission()
+        cancelled.begin()
+        let task = Task { await cancelled.submit(report, using: repository) }
+        task.cancel()
+        await task.value
+        check(cancelled.state == .editing && draft.report(metadata: metadata) == report)
+
+        var events: [FeedbackEvent] = []
+        var failures = 0
+        let telemetry = NoctisDiagnostics(defaults: testDefaults(), apply: { _, _ in },
+                                          recordFailure: { failures += 1 }, record: { events.append($0) })
+        telemetry.event(.submitted)
+        check(events.isEmpty && telemetry.enabled.isEmpty)
+        telemetry.set(.usage, enabled: true)
+        telemetry.event(.positive)
+        telemetry.set(.usage, enabled: false)
+        telemetry.event(.failed)
+        check(events == [.positive] && failures == 0)
+        telemetry.set(.crashes, enabled: true)
+        telemetry.event(.failed)
+        check(events == [.positive] && failures == 1)
+
     }
 
     @MainActor static func testDefaults() -> UserDefaults {
@@ -503,5 +535,17 @@ actor TestCloud: NoctisCloudTransport {
             check(!profiles[0].personalizationEnabled && !profiles[0].allowName)
         } else { check(profiles.isEmpty, "Migration must not invent a profile or consent") }
         check(try context.fetchCount(FetchDescriptor<NoctisSyncRecord>()) == 0)
+    }
+}
+
+private actor TestReports: FeedbackRepository {
+    private var online = false
+    private(set) var accepted: [FeedbackReport] = []
+    func goOnline() { online = true }
+    func submit(_ report: FeedbackReport) async throws -> FeedbackDelivery {
+        guard online else { throw URLError(.notConnectedToInternet) }
+        await Task.yield()
+        accepted.append(report)
+        return .created
     }
 }

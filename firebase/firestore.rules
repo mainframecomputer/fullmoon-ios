@@ -1,0 +1,58 @@
+// Created by Sébastien DAGUIN
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function validID(id) {
+      return id.matches('[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}');
+    }
+    function bounded(d, key, size) {
+      return !(key in d) || (d[key] is string && d[key].size() > 0 && d[key].size() <= size);
+    }
+    function expiresSoonAfterRetention(t) {
+      return t is timestamp && t >= request.time + duration.value(89, 'd')
+                            && t <= request.time + duration.value(91, 'd');
+    }
+    function freshReport(id) {
+      let path = /databases/$(database)/documents/feedback_reports/$(id);
+      return !exists(path) && getAfter(path).data.createdAt == request.time;
+    }
+    function validReport(id, d) {
+      return validID(id) && d.id == id && d.schemaVersion is int && d.schemaVersion == 1
+        && d.keys().hasOnly(['id','schemaVersion','reason','comment','createdAt','expiresAt','status',
+                             'appVersion','buildNumber','modelIdentifier','usedTools','locale',
+                             'includesConversationContent','userPrompt','assistantResponse'])
+        && d.reason in ['incorrect','incomplete','invented','sources','misunderstood','instructions',
+                        'repetitive','offensive','dangerous','discriminatory','privacy','other']
+        && d.status == 'pending' && d.createdAt == request.time && expiresSoonAfterRetention(d.expiresAt)
+        && d.includesConversationContent is bool
+        && (d.includesConversationContent || !d.keys().hasAny(['userPrompt','assistantResponse']))
+        && bounded(d,'comment',1000) && bounded(d,'userPrompt',2000) && bounded(d,'assistantResponse',2000)
+        && bounded(d,'appVersion',64) && bounded(d,'buildNumber',32) && bounded(d,'modelIdentifier',128)
+        && d.locale in ['fr','en']
+        && d.usedTools is list && d.usedTools.size() <= 5
+        && d.usedTools.hasOnly(['web_search','web_open','readFile','listFiles','searchCode']);
+    }
+    match /feedback_reports/{id} {
+      allow create: if validReport(id, request.resource.data)
+        && getAfter(/databases/$(database)/documents/feedback_receipts/$(id)).data.createdAt == request.time
+        && getAfter(/databases/$(database)/documents/feedback_limits/intake).data.lastID == id
+        && getAfter(/databases/$(database)/documents/feedback_limits/intake).data.updatedAt == request.time;
+    }
+    match /feedback_receipts/{id} {
+      allow get: if validID(id);
+      allow create: if validID(id) && freshReport(id)
+        && request.resource.data.keys().hasOnly(['createdAt','expiresAt'])
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.expiresAt == getAfter(/databases/$(database)/documents/feedback_reports/$(id)).data.expiresAt;
+    }
+    match /feedback_limits/intake {
+      function validGate() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['lastID','updatedAt']) && d.updatedAt == request.time
+          && validID(d.lastID) && freshReport(d.lastID);
+      }
+      allow create: if validGate();
+      allow update: if validGate() && request.time >= resource.data.updatedAt + duration.value(2,'s');
+    }
+  }
+}

@@ -17,6 +17,9 @@ struct fullmoonApp: App {
     @State private var lock = NoctisLockController()
     @State private var cloud = NoctisCloudSync()
     
+    @State private var diagnostics = NoctisFirebase.configure()
+    private let reports = FirestoreFeedbackRepository()
+
     var body: some Scene {
         WindowGroup {
             Group {
@@ -32,6 +35,8 @@ struct fullmoonApp: App {
                 persistentContent
                 #endif
             }
+                .environment(\.feedbackRepository, reports)
+                .environment(\.noctisDiagnostics, diagnostics)
                 .environment(lock)
                 .environment(cloud)
                 .environment(appManager)
@@ -76,7 +81,7 @@ struct fullmoonApp: App {
     #if DEBUG
     private var activityPreviewScenario: NoctisActivityPreviewScenario? {
         let environment = ProcessInfo.processInfo.environment
-        guard environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1",
+        guard environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1" || environment["NOCTIS_FEEDBACK_UI_TEST"] == "1",
               let value = environment["NOCTIS_ACTIVITY_PREVIEW"] else { return nil }
         return NoctisActivityPreviewScenario(rawValue: value)
     }

@@ -3,6 +3,7 @@
 import SwiftUI
 
 struct NoctisPrivacySettingsView: View {
+    @Environment(\.noctisDiagnostics) private var diagnostics
     @Environment(NoctisLockController.self) private var lock
     @Environment(NoctisCloudSync.self) private var cloud
     @State private var confirmEnable = false
@@ -11,6 +12,20 @@ struct NoctisPrivacySettingsView: View {
     var body: some View {
         @Bindable var cloud = cloud
         Form {
+            NavigationLink("review.policy.title") { NoctisPrivacyPolicyView() }
+
+            if let diagnostics {
+                Section {
+                    consent(.usage, diagnostics)
+                    consent(.crashes, diagnostics)
+                    #if os(iOS)
+                    consent(.performance, diagnostics)
+                    #endif
+                } header: { Text("diagnostics", tableName: "Feedback") } footer: {
+                    Text("diagnostics.detail", tableName: "Feedback")
+                }
+            }
+
             Section {
                 Toggle("security.enable", isOn: Binding(
                     get: { lock.enabled }, set: { value in Task { await lock.setEnabled(value) } }
@@ -55,5 +70,12 @@ struct NoctisPrivacySettingsView: View {
             Button("cloud.erase", role: .destructive) { Task { await cloud.eraseRemote() } }
             Button("common.cancel", role: .cancel) {}
         } message: { Text("cloud.erase.explanation") }
+    }
+
+    private func consent(_ option: NoctisDiagnostics.Option, _ diagnostics: NoctisDiagnostics) -> some View {
+        Toggle(isOn: Binding(get: { diagnostics.enabled.contains(option) },
+                             set: { diagnostics.set(option, enabled: $0) })) {
+            Text(LocalizedStringKey("privacy." + option.rawValue), tableName: "Feedback")
+        }
     }
 }

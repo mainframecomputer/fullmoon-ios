@@ -1,0 +1,24 @@
+Noctis Chat · Privacy policy
+December 2, 2026
+
+Sébastien Daguin develops Noctis Chat. You can chat without creating an account. The model generates replies on your device. Noctis Chat has no ads or advertising trackers.
+
+Conversations and profile
+The app stores messages, replies and generation activity locally. The profile is optional. Identity settings let you choose which fields the model may use. If you import a contact, only the fields you confirm are copied.
+
+Downloads and web search
+To install the model, your device contacts Hugging Face and its distribution servers. They receive the file request and connection information, including your IP address. Ordinary conversations use the installed model.
+
+When you use web search, SearXNG sends the query to search providers. Websites receive the requested page and your IP address. Avoid personal information in search queries and links.
+
+iCloud
+If you turn on sync, conversations are copied to your private iCloud database using Apple CloudKit. If you include your profile, all saved fields and preserved conflict versions are synced, including fields excluded from personalization. You can turn off sync and erase the remote copy in Privacy and iCloud. Turning sync off leaves the existing copy in iCloud.
+
+Retention and deletion
+Conversations and the profile remain stored until deleted. Delete chats in conversation settings and clear the profile in Identity. To remove synced data as well, use the iCloud erase control. Re-enabling sync can upload local data again. External providers apply their own retention policies to requests they receive.
+
+Reports and privacy
+Votes are stored on your device. The form submits a report to Noctis support through Google Firebase (Cloud Firestore) when you choose Send. It includes a random reference, reason, optional comment, language and available generation details (version, build, model and tool names). Question and reply excerpts are optional. Review them and remove sensitive information before sending. Reports are for human review and app improvement. To request access or deletion, email sebdgn@sebastiendaguin.com with the reference. The intended expiry is 90 days, followed by service-side deletion processing.
+
+Usage and diagnostics
+In Privacy and iCloud, separate optional settings authorize Google Firebase to process usage statistics (Analytics), crash information (Crashlytics) and, on iOS, report submission times (Performance). The SDKs may process installation identifiers and technical device information. Report text is reserved for support review. You can withdraw each permission in Settings. Crash reporting changes apply on the next launch. The services may use IP addresses to derive country and process technical metrics. App Check attests the origin of requests to protect Firestore.

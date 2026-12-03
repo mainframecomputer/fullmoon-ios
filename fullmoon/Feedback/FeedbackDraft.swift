@@ -1,8 +1,9 @@
 // Created by Sébastien DAGUIN
 
 import Foundation
+import Observation
 
-enum FeedbackReason: String, CaseIterable {
+enum FeedbackReason: String, CaseIterable, Sendable {
     case incorrect, incomplete, invented, sources, misunderstood, instructions
     case repetitive, offensive, dangerous, discriminatory, privacy, other
 
@@ -16,7 +17,6 @@ struct FeedbackDraft {
     static let excerptLimit = 2_000
 
     let reference = UUID()
-    let createdAt = Date()
     var reason: FeedbackReason?
     var comment = ""
     private(set) var includesContent = false
@@ -25,36 +25,83 @@ struct FeedbackDraft {
 
     mutating func setSharing(_ enabled: Bool, question: String?, answer: String) {
         includesContent = enabled
-        self.question = enabled ? String((question ?? "").prefix(Self.excerptLimit)) : ""
-        self.answer = enabled ? String(answer.prefix(Self.excerptLimit)) : ""
+        self.question = enabled ? String((question ?? "").unicodeScalars.prefix(Self.excerptLimit)) : ""
+        self.answer = enabled ? String(answer.unicodeScalars.prefix(Self.excerptLimit)) : ""
     }
 
-    func body(technicalDetails: [String]) -> String? {
+    func report(metadata: FeedbackMetadata) -> FeedbackReport? {
         guard let reason else { return nil }
-        var lines = ["Noctis Chat · v1", "Ref. " + reference.uuidString, createdAt.ISO8601Format(), reason.title]
-        lines += technicalDetails
-        func append(_ key: String, _ text: String, limit: Int) {
-            let value = String(text.prefix(limit)).trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !value.isEmpty else { return }
-            lines += ["", NSLocalizedString(key, tableName: "Feedback", comment: "Email field"), value]
+        return FeedbackReport(
+            id: reference.uuidString.lowercased(), reason: reason,
+            comment: Self.trimmed(comment, limit: Self.commentLimit),
+            includesConversationContent: includesContent,
+            userPrompt: includesContent ? Self.trimmed(question, limit: Self.excerptLimit) : nil,
+            assistantResponse: includesContent ? Self.trimmed(answer, limit: Self.excerptLimit) : nil,
+            metadata: metadata
+        )
+    }
+
+    private static func trimmed(_ text: String, limit: Int) -> String? {
+        let value = String(text.unicodeScalars.prefix(limit)).trimmingCharacters(in: .whitespacesAndNewlines)
+        return value.isEmpty ? nil : value
+    }
+}
+
+struct FeedbackMetadata: Equatable, Sendable {
+    var locale: String
+    var appVersion: String?
+    var buildNumber: String?
+    var modelIdentifier: String?
+    var usedTools: [String] = []
+}
+
+struct FeedbackReport: Equatable, Sendable {
+    let id: String
+    let reason: FeedbackReason
+    let comment: String?
+    let includesConversationContent: Bool
+    let userPrompt: String?
+    let assistantResponse: String?
+    let metadata: FeedbackMetadata
+}
+
+enum FeedbackDelivery: Sendable { case created, previouslyReceived }
+
+protocol FeedbackRepository: Sendable {
+    func submit(_ report: FeedbackReport) async throws -> FeedbackDelivery
+}
+
+@MainActor @Observable
+final class FeedbackSubmission {
+    enum State: Equatable {
+        case idle, editing, submitting, success(String, FeedbackDelivery), failure
+    }
+
+    private(set) var state = State.idle
+    func begin() { if state == .idle { state = .editing } }
+
+    func submit(_ report: FeedbackReport, using repository: any FeedbackRepository) async {
+        guard state == .editing || state == .failure else { return }
+        state = .submitting
+        do {
+            try Task.checkCancellation()
+            let delivery = try await repository.submit(report)
+            try Task.checkCancellation()
+            state = .success(report.id, delivery)
+        } catch {
+            state = Task.isCancelled ? .editing : .failure
         }
-        append("comment", comment, limit: Self.commentLimit)
-        if includesContent {
-            append("question", question, limit: Self.excerptLimit)
-            append("answer", answer, limit: Self.excerptLimit)
-        }
-        return lines.joined(separator: "\n")
     }
 }
 
 enum NoctisSupport {
     static let email = "sebdgn@sebastiendaguin.com"
 
-    static func mailURL(subject: String, body: String = "") -> URL? {
+    static func mailURL(subject: String) -> URL? {
         var components = URLComponents()
         components.scheme = "mailto"
         components.path = email
-        components.queryItems = [URLQueryItem(name: "subject", value: subject), URLQueryItem(name: "body", value: body)]
+        components.queryItems = [URLQueryItem(name: "subject", value: subject)]
         return components.url
     }
 }

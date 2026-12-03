@@ -1,105 +1,138 @@
 // Created by Sébastien DAGUIN
 
 import SwiftUI
-import UniformTypeIdentifiers
-#if os(iOS)
-import MessageUI
-#endif
 
 struct NoctisReportView: View {
-    @Environment(\.openURL) private var openURL
+    @Environment(NoctisCloudSync.self) private var cloud
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.feedbackRepository) private var repository
+    @Environment(\.noctisDiagnostics) private var diagnostics
     let message: Message
     let activity: NoctisResponseActivity?
     @State private var draft = FeedbackDraft()
-    @State private var opening = false
-    @State private var handedOff = false
-    @State private var status: LocalizedStringKey?
-    #if os(iOS)
-    @State private var composer: ReportEmail?
-    #endif
+    @State private var submission = FeedbackSubmission()
+    @State private var task: Task<Void, Never>?
 
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    Text("description", tableName: "Feedback")
-                    Picker(selection: $draft.reason) {
-                        Text("choose", tableName: "Feedback").tag(nil as FeedbackReason?)
-                        ForEach(FeedbackReason.allCases, id: \.self) { reason in
-                            Text(verbatim: reason.title).tag(Optional(reason))
+                if typeSize.isAccessibilitySize {
+                    Text("title", tableName: "Feedback")
+                        .font(.title2.bold())
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                }
+                if case let .success(reference, delivery) = submission.state {
+                    Section {
+                        Label { Text("received", tableName: "Feedback") } icon: {
+                            Image(systemName: "checkmark.circle")
                         }
-                    } label: { Text("category", tableName: "Feedback") }
-                    field("comment", value: $draft.comment, limit: FeedbackDraft.commentLimit)
-                }
-
-                Section {
-                    Toggle(isOn: Binding(get: { draft.includesContent }, set: setSharing)) {
-                        Text("include", tableName: "Feedback")
+                        if delivery == .previouslyReceived { Text("alreadyReceived", tableName: "Feedback") }
+                        Text("reference", tableName: "Feedback").font(.headline)
+                        Text(verbatim: reference).textSelection(.enabled)
+                        Text("deletion", tableName: "Feedback")
+                        Text(verbatim: NoctisSupport.email).textSelection(.enabled)
                     }
-                    if draft.includesContent {
-                        Text("redact", tableName: "Feedback").font(.footnote)
-                        field("question", value: $draft.question, limit: FeedbackDraft.excerptLimit)
-                        field("answer", value: $draft.answer, limit: FeedbackDraft.excerptLimit)
+                } else {
+                    editing
+                        .disabled(submission.state == .submitting)
+                    Section {
+                        if submission.state == .submitting {
+                            ProgressView { Text("sending", tableName: "Feedback") }
+                            Text("sending.detail", tableName: "Feedback").font(.footnote)
+                            Text(verbatim: draft.reference.uuidString.lowercased()).textSelection(.enabled)
+                        } else {
+                            Button(action: submit) { Text("send", tableName: "Feedback") }
+                                .disabled(draft.reason == nil || cloud.isGenerating)
+                        }
+                        if submission.state == .failure {
+                            Text("failure", tableName: "Feedback").foregroundStyle(.secondary)
+                        }
                     }
-                }
-
-                Section {
-                    Text("destination", tableName: "Feedback")
-                    Text(verbatim: NoctisSupport.email).textSelection(.enabled)
-                    if let body = reportBody {
-                        DisclosureGroup {
-                            Text(verbatim: body).textSelection(.enabled)
-                            Button {
-                                #if os(macOS)
-                                NSPasteboard.general.clearContents()
-                                NSPasteboard.general.setString(body, forType: .string)
-                                #else
-                                UIPasteboard.general.setItems(
-                                    [[UTType.plainText.identifier: body]],
-                                    options: [.localOnly: true, .expirationDate: Date.now.addingTimeInterval(120)]
-                                )
-                                #endif
-                                status = "copied"
-                            } label: { Text("copy", tableName: "Feedback") }
-                        } label: { Text("preview", tableName: "Feedback") }
-                    }
-                    Button(action: compose) { Text("compose", tableName: "Feedback") }
-                        .disabled(draft.reason == nil || opening || handedOff)
-                    if let status { Text(status, tableName: "Feedback") }
                 }
             }
             .formStyle(.grouped)
-            .navigationTitle(Text("title", tableName: "Feedback"))
+            .navigationTitle(typeSize.isAccessibilitySize ? Text(verbatim: "") : Text("title", tableName: "Feedback"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("common.button.close") { dismiss() }
+                    if case .success = submission.state {
+                        Button("common.button.close") { dismiss() }
+                    } else {
+                        Button("common.button.cancel") {
+                            task?.cancel()
+                            dismiss()
+                        }
+                    }
                 }
             }
         }
-        #if os(iOS)
-        .sheet(item: $composer) { email in
-            ReportMailComposer(email: email) { result in
-                composer = nil
-                switch result {
-                case .sent:
-                    handedOff = true
-                    status = "handedOff"
-                case .saved: status = "saved"
-                case .cancelled: status = nil
-                default: status = "unavailable"
-                }
+        .interactiveDismissDisabled(submission.state == .submitting)
+        .onAppear {
+            if submission.state == .idle {
+                submission.begin()
+                diagnostics?.event(.opened)
             }
         }
-        #endif
+        .onDisappear {
+            task?.cancel()
+            if case .success = submission.state { return }
+            diagnostics?.event(.cancelled)
+        }
         .noctisAppLock()
+    }
+
+    @ViewBuilder private var editing: some View {
+        Section {
+            Text("description", tableName: "Feedback")
+            Picker(selection: $draft.reason) {
+                Text("choose", tableName: "Feedback").tag(nil as FeedbackReason?)
+                ForEach(FeedbackReason.allCases, id: \.self) { reason in
+                    Text(verbatim: reason.title).tag(Optional(reason))
+                }
+            } label: { Text("category", tableName: "Feedback") }
+            field("comment", value: $draft.comment, limit: FeedbackDraft.commentLimit)
+        }
+
+        Section {
+            Toggle(isOn: Binding(get: { draft.includesContent }, set: setSharing)) {
+                Text("include", tableName: "Feedback")
+            }
+            if draft.includesContent {
+                Text("redact", tableName: "Feedback").font(.footnote)
+                field("question", value: $draft.question, limit: FeedbackDraft.excerptLimit)
+                field("answer", value: $draft.answer, limit: FeedbackDraft.excerptLimit)
+            }
+        }
+
+        Section {
+            Text("destination", tableName: "Feedback")
+            if let report = draft.report(metadata: metadata) {
+                DisclosureGroup {
+                    Text(verbatim: report.reason.title)
+                    if let comment = report.comment { detail("comment", comment) }
+                    if let question = report.userPrompt { detail("question", question) }
+                    if let answer = report.assistantResponse { detail("answer", answer) }
+                    if let model = report.metadata.modelIdentifier { detail("model", model) }
+                    if let version = report.metadata.appVersion { detail("version", version) }
+                    if let build = report.metadata.buildNumber { detail("build", build) }
+                    detail("language", report.metadata.locale)
+                    if !report.metadata.usedTools.isEmpty {
+                        detail("tools", report.metadata.usedTools.joined(separator: ", "))
+                    }
+                } label: { Text("preview", tableName: "Feedback") }
+            }
+        }
     }
 
     private func field(_ key: LocalizedStringKey, value: Binding<String>, limit: Int) -> some View {
         VStack(alignment: .leading) {
             Text(key, tableName: "Feedback").font(.subheadline)
-            let limited = Binding(get: { value.wrappedValue }, set: { value.wrappedValue = String($0.prefix(limit)) })
-            TextField(text: limited, axis: .vertical) { Text(key, tableName: "Feedback") }
+            let limited = Binding(get: { value.wrappedValue }, set: {
+                value.wrappedValue = String($0.unicodeScalars.prefix(limit))
+            })
+            TextField("", text: limited, axis: .vertical)
+                .accessibilityLabel(Text(key, tableName: "Feedback"))
                 .lineLimit(2...6)
         }
     }
@@ -111,71 +144,43 @@ struct NoctisReportView: View {
         draft.setSharing(enabled, question: question?.content, answer: enabled ? message.content : "")
     }
 
-    private var reportBody: String? {
-        var details = [Bundle.main.preferredLocalizations.first].compactMap { $0 }
-        if let version = activity?.appVersion { details.append("Noctis Chat " + version) }
-        if let build = activity?.buildNumber { details.append("Build " + build) }
-        if let model = activity?.modelIdentifier { details.append(model) }
-        let allowed = ["web_search", "web_open", "readFile", "listFiles", "searchCode"]
-        let tools = Set(activity?.tools.map(\.name) ?? []).intersection(allowed).sorted()
-        if !tools.isEmpty { details.append(tools.joined(separator: ", ")) }
-        return draft.body(technicalDetails: details)
+    private var metadata: FeedbackMetadata {
+        let known = ["web_search", "web_open", "readFile", "listFiles", "searchCode"]
+        return FeedbackMetadata(
+            locale: Bundle.main.preferredLocalizations.first == "fr" ? "fr" : "en",
+            appVersion: activity?.appVersion, buildNumber: activity?.buildNumber,
+            modelIdentifier: activity?.modelIdentifier,
+            usedTools: Set(activity?.tools.map(\.name) ?? []).intersection(known).sorted()
+        )
     }
 
-    private func compose() {
-        guard !opening, let body = reportBody else { return }
-        let subject = String(localized: "subject", table: "Feedback") + " " + draft.reference.uuidString
-        #if os(iOS)
-        if MFMailComposeViewController.canSendMail() {
-            composer = ReportEmail(subject: subject, body: body)
-            return
-        }
-        #endif
-        guard let url = NoctisSupport.mailURL(subject: subject, body: body) else { status = "unavailable"; return }
-        opening = true
-        openURL(url) { accepted in
-            opening = false
-            status = accepted ? "opened" : "unavailable"
+    private func detail(_ key: LocalizedStringKey, _ value: String) -> some View {
+        VStack(alignment: .leading) {
+            Text(key, tableName: "Feedback").font(.caption).foregroundStyle(.secondary)
+            Text(verbatim: value).textSelection(.enabled)
         }
     }
-}
 
-#if os(iOS)
-private struct ReportEmail: Identifiable {
-    let id = UUID()
-    let subject: String
-    let body: String
-}
-
-private struct ReportMailComposer: UIViewControllerRepresentable {
-    let email: ReportEmail
-    let finished: (MFMailComposeResult) -> Void
-
-    func makeCoordinator() -> Coordinator { Coordinator(finished: finished) }
-
-    func makeUIViewController(context: Context) -> MFMailComposeViewController {
-        let controller = MFMailComposeViewController()
-        controller.mailComposeDelegate = context.coordinator
-        controller.setToRecipients([NoctisSupport.email])
-        controller.setSubject(email.subject)
-        controller.setMessageBody(email.body, isHTML: false)
-        return controller
-    }
-
-    func updateUIViewController(_ controller: MFMailComposeViewController, context: Context) {}
-
-    final class Coordinator: NSObject, MFMailComposeViewControllerDelegate {
-        let finished: (MFMailComposeResult) -> Void
-
-        init(finished: @escaping (MFMailComposeResult) -> Void) { self.finished = finished }
-
-        func mailComposeController(_ controller: MFMailComposeViewController, didFinishWith result: MFMailComposeResult,
-                                   error: Error?) {
-            finished(error == nil ? result : .failed)
+    private func submit() {
+        guard task == nil, !cloud.isGenerating, let report = draft.report(metadata: metadata) else { return }
+        task = Task {
+            defer { task = nil }
+            await submission.submit(report, using: repository ?? UnavailableFeedbackRepository())
+            guard !Task.isCancelled else { return }
+            if case .success = submission.state {
+                diagnostics?.event(.submitted)
+            } else {
+                diagnostics?.event(.failed)
+            }
         }
     }
 }
-#endif
+
+private struct UnavailableFeedbackRepository: FeedbackRepository {
+    func submit(_ report: FeedbackReport) async throws -> FeedbackDelivery {
+        throw URLError(.resourceUnavailable)
+    }
+}
 
 #if DEBUG
 struct NoctisFeedbackPreview: View {
@@ -184,7 +189,14 @@ struct NoctisFeedbackPreview: View {
 
     var body: some View {
         MessageView(message: reply)
-            .sheet(isPresented: $showsReport) { NoctisReportView(message: reply, activity: nil) }
+            .sheet(isPresented: $showsReport) {
+                NoctisReportView(message: reply, activity: nil)
+                    .environment(\.feedbackRepository, PreviewRepository())
+            }
+    }
+
+    private struct PreviewRepository: FeedbackRepository {
+        func submit(_ report: FeedbackReport) async throws -> FeedbackDelivery { .created }
     }
 }
 
@@ -192,6 +204,7 @@ struct NoctisFeedbackPreview: View {
     NoctisFeedbackPreview()
         .environment(AppManager())
         .environment(NoctisLockController())
+        .environment(NoctisCloudSync())
         .dynamicTypeSize(.accessibility2)
 }
 #endif

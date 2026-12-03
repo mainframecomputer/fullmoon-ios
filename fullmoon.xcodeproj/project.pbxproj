@@ -9,6 +9,11 @@
 /* Begin PBXBuildFile section */
 		860F26A42CBC31D6004E8D40 /* MarkdownUI in Frameworks */ = {isa = PBXBuildFile; productRef = 860F26A32CBC31D6004E8D40 /* MarkdownUI */; };
 		CF200BB5309D75C000FDFEC2 /* Noctis in Frameworks */ = {isa = PBXBuildFile; productRef = CF200BB4309D75C000FDFEC2 /* Noctis */; };
+		CF66909330C0E51600C81C7B /* FirebaseAnalyticsCore in Frameworks */ = {isa = PBXBuildFile; productRef = CF66909230C0E51600C81C7B /* FirebaseAnalyticsCore */; };
+		CF66909530C0E51600C81C7B /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = CF66909430C0E51600C81C7B /* FirebaseCrashlytics */; };
+		CF66909730C0E51600C81C7B /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = CF66909630C0E51600C81C7B /* FirebaseFirestore */; };
+		CF66909930C0E51600C81C7B /* FirebasePerformance in Frameworks */ = {isa = PBXBuildFile; productRef = CF66909830C0E51600C81C7B /* FirebasePerformance */; };
+		CF66AA9730C0E51600C81C7B /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = CF66AA9630C0E51600C81C7B /* FirebaseAppCheck */; };
 		CF7A260330C0270000C7A003 /* NoctisChatUI in Frameworks */ = {isa = PBXBuildFile; productRef = CF7A260230C0270000C7A002 /* NoctisChatUI */; };
 		CF9AC159309D414600515FF2 /* AIEffectsKit in Frameworks */ = {isa = PBXBuildFile; productRef = CF9AC158309D414600515FF2 /* AIEffectsKit */; };
 /* End PBXBuildFile section */
@@ -46,7 +51,12 @@
 				CF200BB5309D75C000FDFEC2 /* Noctis in Frameworks */,
 				CF7A260330C0270000C7A003 /* NoctisChatUI in Frameworks */,
 				CF9AC159309D414600515FF2 /* AIEffectsKit in Frameworks */,
+				CF66909530C0E51600C81C7B /* FirebaseCrashlytics in Frameworks */,
+				CF66909330C0E51600C81C7B /* FirebaseAnalyticsCore in Frameworks */,
 				860F26A42CBC31D6004E8D40 /* MarkdownUI in Frameworks */,
+				CF66909930C0E51600C81C7B /* FirebasePerformance in Frameworks */,
+				CF66909730C0E51600C81C7B /* FirebaseFirestore in Frameworks */,
+				CF66AA9730C0E51600C81C7B /* FirebaseAppCheck in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -103,6 +113,11 @@
 				860F26A32CBC31D6004E8D40 /* MarkdownUI */,
 				CF200BB4309D75C000FDFEC2 /* Noctis */,
 				CF7A260230C0270000C7A002 /* NoctisChatUI */,
+				CF66909230C0E51600C81C7B /* FirebaseAnalyticsCore */,
+				CF66909430C0E51600C81C7B /* FirebaseCrashlytics */,
+				CF66909630C0E51600C81C7B /* FirebaseFirestore */,
+				CF66AA9630C0E51600C81C7B /* FirebaseAppCheck */,
+				CF66909830C0E51600C81C7B /* FirebasePerformance */,
 			);
 			productName = fullmoon;
 			productReference = 860E9CCE2CB055B000C5BB52 /* fullmoon.app */;
@@ -139,6 +154,7 @@
 				860F26A22CBC31D6004E8D40 /* XCRemoteSwiftPackageReference "swift-markdown-ui" */,
 				CF200BB3309D75C000FDFEC2 /* XCRemoteSwiftPackageReference "NoctisAi" */,
 				CF7A260130C0270000C7A001 /* XCLocalSwiftPackageReference "Packages/NoctisChatUI" */,
+				CF66909130C0E51600C81C7B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 860E9CCF2CB055B000C5BB52 /* Products */;
@@ -380,13 +396,13 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = NO;
 				SDKROOT = auto;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TARGETED_DEVICE_FAMILY = "1,2";
 				XROS_DEPLOYMENT_TARGET = 26.6;
 			};
 			name = Debug;
@@ -446,13 +462,13 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = NO;
 				SDKROOT = auto;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TARGETED_DEVICE_FAMILY = "1,2";
 				XROS_DEPLOYMENT_TARGET = 26.6;
 			};
 			name = Release;
@@ -504,6 +520,14 @@
 				kind = branch;
 			};
 		};
+		CF66909130C0E51600C81C7B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.2.0;
+			};
+		};
 		CF9AC157309D414600515FF2 /* XCRemoteSwiftPackageReference "AIEffectsKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/chrisnyw/AIEffectsKit.git";
@@ -524,6 +548,31 @@
 			isa = XCSwiftPackageProductDependency;
 			package = CF200BB3309D75C000FDFEC2 /* XCRemoteSwiftPackageReference "NoctisAi" */;
 			productName = Noctis;
+		};
+		CF66909230C0E51600C81C7B /* FirebaseAnalyticsCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CF66909130C0E51600C81C7B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalyticsCore;
+		};
+		CF66909430C0E51600C81C7B /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CF66909130C0E51600C81C7B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
+		};
+		CF66909630C0E51600C81C7B /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CF66909130C0E51600C81C7B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		CF66909830C0E51600C81C7B /* FirebasePerformance */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CF66909130C0E51600C81C7B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebasePerformance;
+		};
+		CF66AA9630C0E51600C81C7B /* FirebaseAppCheck */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CF66909130C0E51600C81C7B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAppCheck;
 		};
 		CF7A260230C0270000C7A002 /* NoctisChatUI */ = {
 			isa = XCSwiftPackageProductDependency;
