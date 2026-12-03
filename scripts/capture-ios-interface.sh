@@ -18,6 +18,7 @@ import struct
 import subprocess
 import sys
 import time
+import tempfile
 import uuid
 
 
@@ -78,6 +79,9 @@ metadata = {
              'no inference or live-tool validation.',
     'captures': [],
 }
+scratch = tempfile.TemporaryDirectory(prefix='noctis-feedback-capture-')
+check_form = Path(scratch.name) / 'check-form'
+command('xcrun', 'swiftc', 'tests/FeedbackInterfaceCheck.swift', '-o', str(check_form), timeout=90)
 created_devices = []
 signal.signal(signal.SIGALRM, stop_for_timeout)
 signal.signal(signal.SIGTERM, stop_for_signal)
@@ -137,10 +141,19 @@ try:
         for appearance in ('light', 'dark'):
             simctl('ui', device_id, 'appearance', appearance)
             scenarios = (None, 'searching', 'completed', 'feedback') if family == 'iPhone' else (None,)
+            content_size = 'large'
+            if os.environ.get('NOCTIS_CAPTURE_FEEDBACK_ONLY') == '1':
+                scenarios = ('feedback',)
+                if appearance == 'dark':
+                    content_size = 'accessibility-large'
+                simctl('ui', device_id, 'content_size', content_size)
             for scenario in scenarios:
                 environment = dict(launch_environment)
                 if scenario:
                     environment['SIMCTL_CHILD_NOCTIS_ACTIVITY_PREVIEW'] = scenario
+                if scenario == 'feedback':
+                    environment.pop('SIMCTL_CHILD_XCODE_RUNNING_FOR_PREVIEWS', None)
+                    environment['SIMCTL_CHILD_NOCTIS_FEEDBACK_UI_TEST'] = '1'
                 launched = simctl('launch', '--terminate-running-process', device_id, bundle_id,
                                  '-hasCompletedNoctisOnboarding', 'YES',
                                  '-AppleLanguages', '(fr)', '-AppleLocale', 'fr_FR',
@@ -156,6 +169,15 @@ try:
                 suffix = f'-activity-{scenario}' if scenario else ''
                 image = output / f'{family.lower()}{suffix}-{appearance}-fr.png'
                 simctl('io', device_id, 'screenshot', '--type=png', str(image))
+                if scenario == 'feedback':
+                    for attempt in range(10):
+                        checked = command(str(check_form), str(image), check=False)
+                        if checked.returncode == 0:
+                            break
+                        time.sleep(2)
+                        simctl('io', device_id, 'screenshot', '--type=png', str(image))
+                    else:
+                        raise RuntimeError(f'Report screenshot contained insufficient visible detail in {image.name}')
                 assert_running(pid, executable)
                 header = image.read_bytes()[:24]
                 if len(header) < 24 or header[:8] != b'\x89PNG\r\n\x1a\n':
@@ -167,8 +189,8 @@ try:
                            'appearance': appearance, 'width': width, 'height': height,
                            'launch_pid': pid, 'inference_validated': False}
                 if scenario == 'feedback':
-                    capture.update(scope='Local report form with synthetic content; no mail composed or sent.',
-                                   fixture=scenario)
+                    capture.update(scope='Local report form with synthetic content; no network submission.',
+                                   fixture=scenario, content_size=content_size)
                 elif scenario:
                     capture.update(scope='Activity presentation fixture from explicit reducer events; '
                                          'no model, tools or persistent conversation store.',
